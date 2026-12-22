@@ -1,0 +1,11 @@
+id: cloudflare
+name: Cloudflare
+sources:
+  - type: rss
+    url: https://www.cloudflarestatus.com/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+  # The blog writes about security every day, so only incident words count.
+  - type: rss
+    url: https://blog.cloudflare.com/rss/
+    match: [security incident, data breach, breach, breached, unauthorized access, unauthorised access]
+packages: [npm:wrangler, go:github.com/cloudflare/cloudflared]

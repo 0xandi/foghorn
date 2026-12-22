@@ -1,0 +1,38 @@
+# Local-only docs
+SPEC.md
+CLAUDE.md
+CLAUDE.local.md
+docs/decisions.md
+.claude/
+
+# Go build output
+/foghorn
+/foghorn-security
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage.*
+
+# Local runtime data and config
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+.env
+.env.*
+config.local.yaml
+watchlist.local.yaml
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local config (holds notification tokens)
+/foghorn.yaml
+.playwright-mcp/

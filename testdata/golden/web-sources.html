@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sources · Foghorn</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/foghorn.css">
+<link rel="stylesheet" href="/static/kit.css">
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"refreshOnHistoryMiss":true,"scrollIntoViewOnBoost":false,"selfRequestsOnly":true,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<div class="fh" hx-boost="true">
+<header class="rail"><p class="mark">Foghorn<span>Security</span></p>
+<nav aria-label="Main">
+<a href="/" hx-boost="false">Dashboard</a>
+<a href="/results" hx-boost="false">Incoming</a>
+<a href="/favourites" hx-boost="false">Favourites</a>
+<a href="/searches" hx-boost="false">Searches</a>
+<a href="/sources" hx-boost="false" aria-current="page">Sources</a>
+<a href="/technologies" hx-boost="false">Technologies</a>
+</nav></header>
+<main class="main">
+
+<div style="display: flex; flex-direction: column; gap: 10px"><h1 class="h1">Sources</h1><p class="muted">Delivered and matched count the last 30 days. An item found in two sources counts for both here, but only once everywhere else.</p></div>
+
+<section class="note" aria-label="Problem"><div><p><strong>down.example cannot be read.</strong> The last try failed on 1 March: down.example answered 404 Not Found.</p></div><form method="post" action="/sources/read" style="display:contents"><input type="hidden" name="sid" value="74b3f1361207"><input type="hidden" name="back" value="/sources"><button class="btn go" id="retry-74b3f1361207">Try again</button></form></section>
+<section class="sheet"><h2 class="h2">Platforms</h2><p class="muted" style="margin-bottom: 18px">They collect items from many organisations.</p><div style="overflow-x: auto"><table class="t" style="min-width: 820px"><thead><tr><th scope="col" style="width: 27%">Name</th><th scope="col" style="width: 14%">Status</th><th scope="col" style="width: 13%">Last read</th><th scope="col" style="width: 13%">Next read</th><th scope="col" class="n" style="width: 10%">Delivered</th><th scope="col" class="n" style="width: 10%">Matched</th><th scope="col" style="width: 13%"><br></th></tr></thead><tbody>
+<tr><th scope="row"><a href="/sources?settings=40309695f0b0#settings">CISA KEV</a><br><span class="muted" style="font-weight: 400">Known Exploited Vulnerabilities catalogue</span></th><td><span style="font-weight: 600">Running</span></td><td>Today, 09:00</td><td>Today, 10:00</td><td class="n">2</td><td class="n">2</td><td style="padding: 8px 0 8px 20px; text-align: right"><form method="post" action="/sources/pause" style="display:contents"><input type="hidden" name="sid" value="40309695f0b0"><input type="hidden" name="back" value="/sources"><input type="hidden" name="paused" value="1"><button class="btn" id="pause-40309695f0b0" aria-label="Pause CISA KEV">Pause</button></form></td></tr>
+<tr><th scope="row"><a href="/sources?settings=4ca32a698694#settings">acme.example</a></th><td><span style="font-weight: 600">Running</span></td><td>Today, 09:00</td><td>Today, 10:00</td><td class="n">4</td><td class="n">3</td><td style="padding: 8px 0 8px 20px; text-align: right"><form method="post" action="/sources/pause" style="display:contents"><input type="hidden" name="sid" value="4ca32a698694"><input type="hidden" name="back" value="/sources"><input type="hidden" name="paused" value="1"><button class="btn" id="pause-4ca32a698694" aria-label="Pause acme.example">Pause</button></form></td></tr>
+<tr><th scope="row"><a href="/sources?settings=19776fbd0dc7#settings">command cat</a></th><td><span style="font-weight: 600">Running</span></td><td>Today, 09:00</td><td>Today, 10:00</td><td class="n">2</td><td class="n">2</td><td style="padding: 8px 0 8px 20px; text-align: right"><form method="post" action="/sources/pause" style="display:contents"><input type="hidden" name="sid" value="19776fbd0dc7"><input type="hidden" name="back" value="/sources"><input type="hidden" name="paused" value="1"><button class="btn" id="pause-19776fbd0dc7" aria-label="Pause command cat">Pause</button></form></td></tr>
+<tr><th scope="row"><a href="/sources?settings=edb9887bf985#settings">widgets.example</a></th><td><span style="font-weight: 600">Running</span></td><td>Today, 09:00</td><td>Today, 10:00</td><td class="n">0</td><td class="n">0</td><td style="padding: 8px 0 8px 20px; text-align: right"><form method="post" action="/sources/pause" style="display:contents"><input type="hidden" name="sid" value="edb9887bf985"><input type="hidden" name="back" value="/sources"><input type="hidden" name="paused" value="1"><button class="btn" id="pause-edb9887bf985" aria-label="Pause widgets.example">Pause</button></form></td></tr>
+<tr><th scope="row"><a href="/sources?settings=74b3f1361207#settings">down.example</a></th><td><span style="color: var(--alarm); font-weight: 700">Cannot read</span></td><td>Never</td><td>Not planned</td><td class="n">0</td><td class="n">0</td><td style="padding: 8px 0 8px 20px; text-align: right"><form method="post" action="/sources/pause" style="display:contents"><input type="hidden" name="sid" value="74b3f1361207"><input type="hidden" name="back" value="/sources"><input type="hidden" name="paused" value="1"><button class="btn" id="pause-74b3f1361207" aria-label="Pause down.example">Pause</button></form></td></tr>
+<tr><th scope="row"><a href="/sources?settings=02529d8ce8c9#settings">OSV npm</a><br><span class="muted" style="font-weight: 400">Advisories for the packages you watch</span></th><td><span style="font-weight: 600">Running</span></td><td>Today, 09:00</td><td>Today, 10:00</td><td class="n">4</td><td class="n">4</td><td style="padding: 8px 0 8px 20px; text-align: right"><form method="post" action="/sources/pause" style="display:contents"><input type="hidden" name="sid" value="02529d8ce8c9"><input type="hidden" name="back" value="/sources"><input type="hidden" name="paused" value="1"><button class="btn" id="pause-02529d8ce8c9" aria-label="Pause OSV npm">Pause</button></form></td></tr>
+</tbody></table></div></section>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px; align-items: start">
+<section class="sheet" id="settings" style="display: flex; flex-direction: column; gap: 20px"><h2 class="h2">CISA KEV settings</h2>
+<form method="post" action="/sources/settings" style="display:contents" hx-post="/sources/settings" hx-trigger="change" hx-select=".main" hx-target=".main" hx-swap="outerHTML"><input type="hidden" name="sid" value="40309695f0b0">
+<div><label class="lab" for="fr">Read it</label><select class="in" id="fr" name="every"><option value="6h0m0s">Every 6 hours</option><option value="1h0m0s">Every hour</option><option value="24h0m0s">Once a day</option><option value="30m0s" selected>Every 30 minutes</option></select></div>
+<noscript><button class="btn">Save settings</button></noscript></form>
+<p class="muted">0 of the 2 delivered matched no search.</p></section>
+
+</div>
+
+<footer class="muted">Foghorn · <a href="https://github.com/0xandi/foghorn" rel="noreferrer">Source code</a></footer>
+</main></div>
+</body>
+</html>

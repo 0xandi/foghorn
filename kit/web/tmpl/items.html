@@ -1,0 +1,85 @@
+{{define "results"}}{{template "top" .}}
+<h1 class="h1">{{.Title}}</h1>
+{{template "status" .}}
+<form id="rf" method="get" action="/results" style="display: flex; flex-direction: column; gap: 14px" hx-get="/results" hx-trigger="submit, change, search, keyup changed delay:400ms" hx-select=".main" hx-target=".main" hx-swap="outerHTML" hx-push-url="true"><button class="vh" tabindex="-1" aria-hidden="true">Show</button><input type="hidden" name="show" value="{{.Show}}">{{with .Type}}<input type="hidden" name="type" value="{{.}}">{{end}}{{with .Open}}<input type="hidden" name="open" value="{{.}}">{{end}}
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<input class="in" type="search" id="rq" name="q" aria-label="Find in results" placeholder="{{.Placeholder}}" value="{{.Q}}" style="flex: 2 1 260px; width: auto">
+<select class="in" id="rs" name="search" aria-label="Search" style="flex: 1 1 210px; width: auto">
+<option value=""{{if not .Search}} selected{{end}}>All searches</option>
+{{range .Searches}}<option value="{{.ID}}"{{if eq .ID $.Search}} selected{{end}}>{{.Name}}</option>
+{{end}}</select>
+{{if .Subjects}}<select class="in" id="rt" name="{{app.SubjectParam}}" aria-label="{{title app.SubjectWord}}" style="flex: 1 1 160px; width: auto">
+<option value="">All {{app.SubjectsWord}}</option>
+{{range .Subjects}}<option value="{{.ID}}"{{if eq .ID $.Subject}} selected{{end}}>{{.Name}}</option>
+{{end}}</select>
+{{end}}{{with .Orders}}<select class="in" id="ro" name="order" aria-label="Order" style="flex: 1 1 160px; width: auto">
+{{range .}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Text}}</option>
+{{end}}</select>
+{{end}}<noscript><button class="btn">Show</button></noscript>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px">
+<div class="pills" role="group" aria-label="Show">
+{{range .Shows}}{{template "r-pill" .}}{{end}}</div>
+{{with .Types}}<div class="pills" role="group" aria-label="Type">
+{{range .}}{{template "r-pill" .}}{{end}}</div>
+{{end}}<p class="muted" role="status" style="margin-left: auto">{{.Judged}}</p>
+</div>
+</form>
+<section class="sheet" aria-label="Results" style="padding: 4px 20px">
+{{template "r-table" .Table}}
+{{if .Nothing}}<p style="padding: 28px 0">{{template "nothing" .}}</p>
+{{end}}{{with .Empty}}<p style="padding: 28px 0">{{.}}</p>
+{{end}}</section>
+{{if .More}}<p class="muted">Showing the first 300. Narrow the filters to see the rest.</p>
+{{end}}<p class="muted">{{template "limits" .}}</p>
+<p class="muted">The tick and cross are collected for the later filter. The star only saves an item to your favourites.</p>
+{{template "bottom" .}}{{end}}
+
+{{define "favourites"}}{{template "top" .}}
+<h1 class="h1">Favourites</h1>
+{{template "status" .}}
+<form id="ff" method="get" action="/favourites" hidden>{{with .Open}}<input type="hidden" name="open" value="{{.}}">{{end}}</form>
+<section class="sheet" aria-label="Saved items" style="padding: 4px 20px">
+{{template "r-table" .Table}}
+{{with .Empty}}<p style="padding: 28px 0">{{.}}</p>
+{{end}}</section>
+{{with .Undo}}{{template "undo" .}}
+{{end}}{{with .Closed}}<h2 class="h2">Closed</h2>
+<section class="sheet" aria-label="Closed favourites" style="padding: 4px 20px">
+{{template "r-table" .}}
+</section>
+{{end}}{{template "bottom" .}}{{end}}
+
+{{define "r-pill"}}<button class="pill" type="submit" id="{{.ID}}" name="{{.Name}}" value="{{.Value}}" aria-pressed="{{.On}}" form="rf">{{.Text}}<b>{{.N}}</b></button>
+{{end}}
+
+{{define "r-table"}}<table class="list">
+<thead><tr><th scope="col" style="width: 5%"><br></th><th scope="col" style="width: {{.TitleWidth}}">{{.TitleHead}}</th>{{range .Heads}}<th scope="col" style="width: {{.Width}}"{{if .Right}} class="r"{{end}}>{{.Label}}</th>{{end}}{{if not .Fav}}<th scope="col" class="r" style="width: 12%">Relevant?</th>{{end}}</tr></thead>
+<tbody>{{range .Rows}}{{template "r-row" .}}{{end}}</tbody>
+</table>{{end}}
+
+{{define "r-row"}}<tr id="row-{{.ID}}"><td class="st"><form method="post" action="/favourite" style="display:contents"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="on" value="{{if .Favourite}}0{{else}}1{{end}}"><input type="hidden" name="back" value="{{.Back}}"><button class="star" id="star-{{.ID}}" aria-pressed="{{.Favourite}}" aria-label="Favourite"{{if eq .Focus (print "star-" .ID)}} autofocus{{end}}>{{template "svg-star"}}</button></form></td>
+<td class="tt"><button class="ttl" type="submit" id="ttl-{{.ID}}" name="open" value="{{if not .Opened}}{{.ID}}{{end}}" form="{{.Form}}"{{with .Lang}} lang="{{.}}"{{end}} aria-expanded="{{.Opened}}"{{if eq .Focus (print "ttl-" .ID)}} autofocus{{end}}><span class="clamp">{{titleMark .Title .Hit}}</span></button><p style="margin-top: 4px">{{with .Tag}}<span class="tag">{{.}}</span>{{end}}{{.Sub}}{{placeText .Item}}{{with .Date}}<span style="white-space: nowrap; color: var(--mist)">, {{.}}</span>{{end}}{{if .Disagree}}<span style="white-space: nowrap; color: var(--fog)">, {{.Sources}} sources disagree</span>{{else if gt .Sources 1}}<span style="white-space: nowrap; color: var(--mist)">, in {{.Sources}} sources</span>{{end}}</p>{{if .Opened}}{{template "r-more" .}}{{end}}</td>
+{{range .Cells}}<td{{with .Class}} class="{{.}}"{{end}} data-l="{{.Label}}">{{.HTML}}</td>
+{{end}}{{if not .Fav}}<td class="jd"><form method="post" action="/verdict" style="display:contents"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="back" value="{{.Back}}"><div class="judge" role="group" aria-label="Relevant or not, collected for the later filter"><button class="icon" id="rel-{{.ID}}" name="verdict" value="{{if ne .Verdict "relevant"}}relevant{{end}}" aria-label="Relevant" title="Relevant" aria-pressed="{{eq .Verdict "relevant"}}"{{if eq .Focus (print "rel-" .ID)}} autofocus{{end}}>{{template "svg-tick"}}</button><button class="icon" id="irr-{{.ID}}" name="verdict" value="{{if ne .Verdict "irrelevant"}}irrelevant{{end}}" aria-label="Not relevant" title="Not relevant" aria-pressed="{{eq .Verdict "irrelevant"}}"{{if eq .Focus (print "irr-" .ID)}} autofocus{{end}}>{{template "svg-cross"}}</button></div></form></td>
+{{end}}</tr>
+{{end}}
+
+{{define "r-more"}}<div class="more">
+{{with .SubjectURL}}<p><a href="{{.}}">{{$.SubjectName}}</a></p>
+{{end}}<p class="muted">{{title (print .Level)}}{{with .Reason}}: {{.}}{{end}}, {{.Status}}</p>
+<p class="muted">{{.Dates}}</p>
+{{range .Matches}}<p class="muted">Found by {{.Search}}: {{phrase .SearchID $.Item}}</p>
+{{end}}{{with .Summary}}<p class="muted">{{.}}</p>
+{{end}}{{range .Facts}}<p class="muted">{{.Label}}: {{.HTML}}</p>
+{{end}}{{with .Keys}}<p class="muted">Keys: {{.}}</p>
+{{end}}{{with .Diffs}}<dl style="display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; margin: 4px 0; border-radius: var(--r); background: var(--night)">{{range .}}<div><dt style="font-weight: 600">{{.Label}}</dt><dd>{{diffText .}}</dd></div>{{end}}</dl>
+{{end}}{{with .Links}}<p style="display: flex; flex-wrap: wrap; gap: 4px 16px">{{range .}}<a href="{{.URL}}" rel="noreferrer">Open in {{.Name}}{{with .Title}}: {{.}}{{end}}</a>{{end}}</p>
+{{end}}{{with .Posts}}<p class="muted">More posts from this source</p>{{template "r-reports" .}}
+{{end}}{{with .Reports}}<p class="muted">Also reported</p>{{template "r-reports" .}}
+{{end}}{{if .Merge}}<form method="post" action="/merge" style="display:contents"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="back" value="{{.Back}}"><button class="btn quiet" style="padding: 0; white-space: normal; text-align: left">Same {{flavour.ItemWord}} after all? Merge them again</button></form>
+{{else if .Split}}<form method="post" action="/split" style="display:contents"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="back" value="{{.Back}}"><button class="btn quiet" style="padding: 0; white-space: normal; text-align: left">Not the same {{flavour.ItemWord}}? Separate them</button></form>
+{{end}}</div>{{end}}
+
+
+{{define "r-reports"}}<ul style="margin: 0; padding-left: 18px">{{range .}}<li>{{if .URL}}<a href="{{.URL}}" rel="noreferrer">{{.Title}}</a>{{else}}{{.Title}}{{end}} <span class="muted">{{.Name}}</span></li>{{end}}</ul>{{end}}

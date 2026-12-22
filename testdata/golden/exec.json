@@ -1,0 +1,4 @@
+[
+  {"guid": "acme-1", "title": "Widget firmware lets anyone log in", "url": "https://acme.example/advisories/1", "text": "The admin page skips the password check. Update now.", "published": "2100-02-28T12:00:00Z", "keys": ["CVE-2100-2222"], "severity": "HIGH", "level": "alert"},
+  {"guid": "acme-2", "title": "Maintenance window", "text": "Security updates on Sunday.", "published": "2100-02-28T13:00:00Z"}
+]

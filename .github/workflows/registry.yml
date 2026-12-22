@@ -1,0 +1,91 @@
+# Checks the registry's feeds, KEV names and the shared sources (CISA KEV,
+# OSV.dev). A scheduled or manual run that fails opens the issue "Registry
+# check failed", or comments on it while it is open. One that only prints
+# warnings (a feed that looks frozen) lists them in the issue "Registry check
+# warnings", which changes only when the warnings do: closing it while they
+# stay the same acknowledges them.
+name: Registry check
+
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "registry/**"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: go.mod
+
+      - name: Check the registry
+        id: check
+        run: |
+          status=0
+          go run ./cmd/foghorn-security registry check > check.log 2>&1 || status=$?
+          cat check.log
+          if [ "$status" -ne 0 ]; then
+            echo "problem=failed" >> "$GITHUB_OUTPUT"
+          elif grep -Eq '^[[:space:]]*warning:' check.log; then
+            echo "problem=warnings" >> "$GITHUB_OUTPUT"
+          fi
+          exit "$status"
+
+      - name: Open or update the issue
+        if: ${{ !cancelled() && steps.check.outputs.problem != '' && github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          PROBLEM: ${{ steps.check.outputs.problem }}
+        run: |
+          if [ "$PROBLEM" = failed ]; then
+            title="Registry check failed"
+            {
+              echo "Output of $RUN_URL"
+              echo
+              echo '```text'
+              tail -c 60000 check.log
+              echo '```'
+            } > body.md
+            number=$(gh issue list --state open --search "\"$title\" in:title" --json number,title \
+              --jq ".[] | select(.title == \"$title\") | .number" | head -n 1)
+            if [ -n "$number" ]; then
+              gh issue comment "$number" --body-file body.md
+            else
+              gh issue create --title "$title" --body-file body.md
+            fi
+            exit 0
+          fi
+          title="Registry check warnings"
+          {
+            echo '```text'
+            grep -E '^[[:space:]]*warning:' check.log | sed 's/^[[:space:]]*//' | sort
+            echo '```'
+          } > body.md
+          # The newest issue with this title, open or closed.
+          latest=$(gh issue list --state all --limit 100 --search "\"$title\" in:title" --json number,title,state,body \
+            --jq "[.[] | select(.title == \"$title\")] | sort_by(.number) | last // empty")
+          if [ -n "$latest" ] && [ "$(jq -r .body <<<"$latest")" = "$(cat body.md)" ]; then
+            exit 0 # the same warnings, reported already or acknowledged by closing the issue
+          fi
+          number=$(jq -r 'select(.state == "OPEN") | .number' <<<"${latest:-null}")
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+            gh issue comment "$number" --body "The warnings changed: $RUN_URL"
+          else
+            gh issue create --title "$title" --body-file body.md
+          fi

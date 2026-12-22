@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>next (npm) · Foghorn</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/foghorn.css">
+<link rel="stylesheet" href="/static/kit.css">
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"refreshOnHistoryMiss":true,"scrollIntoViewOnBoost":false,"selfRequestsOnly":true,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<div class="fh" hx-boost="true">
+<header class="rail"><p class="mark">Foghorn<span>Security</span></p>
+<nav aria-label="Main">
+<a href="/" hx-boost="false">Dashboard</a>
+<a href="/results" hx-boost="false">Incoming</a>
+<a href="/favourites" hx-boost="false">Favourites</a>
+<a href="/searches" hx-boost="false">Searches</a>
+<a href="/sources" hx-boost="false">Sources</a>
+<a href="/technologies" hx-boost="false" aria-current="page">Technologies</a>
+</nav></header>
+<main class="main">
+
+<h1 class="h1">next (npm)</h1>
+
+
+<p class="muted"><a href="/technologies">All technologies</a></p>
+
+<section class="sheet">
+  <p>Watched through OSV.dev advisories for <code>npm:next</code> (OK, checked 2 Mar 09:00). There is nothing to set up.</p>
+</section>
+
+
+<div class="lg-actions">
+  
+  <form method="post" action="/watch/remove"><input type="hidden" name="id" value="npm:next"><button class="btn quiet">Stop watching</button></form>
+  
+</div>
+<section>
+  <p class="lg-footnote"><a href="/results?show=stored&amp;tech=npm%3anext">Everything from next (npm), dropped posts included</a></p>
+</section>
+
+
+
+<footer class="muted">Foghorn · <a href="https://github.com/0xandi/foghorn" rel="noreferrer">Source code</a></footer>
+</main></div>
+</body>
+</html>

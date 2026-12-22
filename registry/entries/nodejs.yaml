@@ -1,0 +1,5 @@
+id: nodejs
+name: Node.js
+sources:
+  - type: rss
+    url: https://nodejs.org/en/feed/vulnerability.xml

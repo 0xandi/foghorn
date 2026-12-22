@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Foghorn</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/foghorn.css">
+<link rel="stylesheet" href="/static/kit.css">
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"refreshOnHistoryMiss":true,"scrollIntoViewOnBoost":false,"selfRequestsOnly":true,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<div class="fh" hx-boost="true">
+<header class="rail"><p class="mark">Foghorn<span>Security</span></p>
+<nav aria-label="Main">
+<a href="/" hx-boost="false" aria-current="page">Dashboard</a>
+<a href="/results" hx-boost="false">Incoming</a>
+<a href="/favourites" hx-boost="false">Favourites</a>
+<a href="/searches" hx-boost="false">Searches</a>
+<a href="/sources" hx-boost="false">Sources</a>
+<a href="/technologies" hx-boost="false">Technologies</a>
+</nav></header>
+<main class="main">
+
+<div style="display: flex; flex-direction: column; gap: 10px"><h1 class="h1">3 new since yesterday</h1>
+<p class="muted"><span class="alarm">down.example cannot be read.</span> Nothing has been read there since it was added. <a href="/sources">Fix it in Sources</a></p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px">
+<section class="sheet"><h2 class="h2">New since yesterday</h2><ul class="rows" style="margin-top: 4px"><li style="display: flex; gap: 18px; padding: 16px 0"><div style="flex: 1 1 0; min-width: 0"><h3 style="font: 700 18px/1.35 var(--text); hyphens: auto"><span class="clamp">Remote code execution</span></h3><p style="margin-top: 4px">Acme Cloud</p><p class="muted"></p></div><div style="text-align: right; flex: none; display: flex; flex-direction: column; gap: 10px"></div></li><li style="display: flex; gap: 18px; padding: 16px 0"><div style="flex: 1 1 0; min-width: 0"><h3 style="font: 700 18px/1.35 var(--text); hyphens: auto"><span class="clamp">Remote code execution</span></h3><p style="margin-top: 4px">next (npm)</p><p class="muted"></p></div><div style="text-align: right; flex: none; display: flex; flex-direction: column; gap: 10px"></div></li><li style="display: flex; gap: 18px; padding: 16px 0"><div style="flex: 1 1 0; min-width: 0"><h3 style="font: 700 18px/1.35 var(--text); hyphens: auto"><span class="clamp">New dashboard</span></h3><p style="margin-top: 4px">Acme Cloud</p><p class="muted"></p></div><div style="text-align: right; flex: none; display: flex; flex-direction: column; gap: 10px"></div></li></ul></section>
+<section class="sheet" style="display: flex; flex-direction: column; gap: 18px"><h2 class="h2">The last 30 days</h2><ol style="display: flex; flex-direction: column; gap: 16px">
+<li style="display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; align-items: center"><span class="num" style="font-size: 38px">11</span><div style="display: flex; flex-direction: column; gap: 6px"><span>delivered by your sources</span><span aria-hidden="true" style="display: block; height: 6px; width: 100%; background: var(--fog)"></span></div></li>
+<li style="display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; align-items: center"><span class="num" style="font-size: 38px">10</span><div style="display: flex; flex-direction: column; gap: 6px"><span>matched a search</span><span aria-hidden="true" style="display: block; height: 6px; width: 90.9%; background: var(--fog)"></span></div></li>
+<li style="display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; align-items: center"><span class="num" style="font-size: 38px">7</span><div style="display: flex; flex-direction: column; gap: 6px"><span>sent to you at once</span><span aria-hidden="true" style="display: block; height: 6px; width: 63.6%; background: var(--fog)"></span></div></li>
+<li style="display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; align-items: center"><span class="num" style="font-size: 38px">0</span><div style="display: flex; flex-direction: column; gap: 6px"><span>judged by you, collected for the later filter</span><span aria-hidden="true" style="display: block; height: 6px; width: 0; background: var(--fog)"></span></div></li>
+</ol><a class="btn go" href="/results" style="align-self: flex-start">Judge results</a></section></div>
+
+<footer class="muted">Foghorn · <a href="https://github.com/0xandi/foghorn" rel="noreferrer">Source code</a></footer>
+</main></div>
+</body>
+</html>

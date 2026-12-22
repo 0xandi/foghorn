@@ -1,0 +1,59 @@
+# GoReleaser config: static binaries for Linux, macOS and Windows.
+# Check with: goreleaser check. Try locally with: goreleaser release --snapshot --clean
+version: 2
+
+project_name: foghorn
+
+before:
+  hooks:
+    - go run ./tools/notices -check # the archives ship THIRD_PARTY_NOTICES.md
+
+builds:
+  - &build
+    id: foghorn-security
+    main: ./cmd/foghorn-security
+    binary: foghorn-security
+    env:
+      - CGO_ENABLED=0 # modernc.org/sqlite is pure Go
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+  # The same program under its first name, for old installs and download links.
+  - <<: *build
+    id: foghorn
+    main: .
+    binary: foghorn
+
+archives:
+  - &archive
+    id: foghorn-security
+    ids: [foghorn-security]
+    formats: [tar.gz]
+    # No version in the name, so .../releases/latest/download/foghorn-security_linux_arm64.tar.gz always works.
+    name_template: "foghorn-security_{{ .Os }}_{{ .Arch }}"
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    files:
+      - LICENSE*
+      - NOTICE*
+      - THIRD_PARTY_NOTICES*
+      - README.md
+  - <<: *archive
+    id: foghorn
+    ids: [foghorn]
+    name_template: "foghorn_{{ .Os }}_{{ .Arch }}"
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  use: git
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"

@@ -1,0 +1,126 @@
+{{define "limits"}}No alert does not mean nothing happened: Foghorn only sees what vendors publish in their feeds and what OSV.dev and CISA KEV list.{{end}}
+
+{{define "nothing"}}Nothing here yet. Choose what to watch under <a href="/technologies">Technologies</a>: what Foghorn finds from then on is listed here.{{end}}
+
+{{define "techs"}}{{template "top" .}}
+<h1 class="h1">{{.Title}}</h1>
+{{template "status" .}}
+<section class="sheet">
+  <h2 class="h2">Watching</h2>
+  {{if .Health}}<p class="muted">All sources: {{.Health}}</p>{{end}}
+  {{if .Watching}}
+  <ul class="rows lg-techs">
+    {{range .Watching}}
+    <li>
+      <div>
+        {{if .Name}}<a class="lg-name" href="/technology?id={{.ID}}">{{.Name}}</a>{{else}}<strong class="lg-name alarm">Unknown</strong>{{end}}
+        <code>{{.ID}}</code>{{if .Own}} <span class="lg-yours">yours</span>{{end}}
+        <p class="lg-meta">
+          {{if .Name}}<span>{{.Summary}}</span><span{{if .Failing}} class="alarm"{{end}}>{{.Health}}</span>{{if .Frozen}}<span class="lg-hint">a feed may have moved</span>{{end}}
+          {{else}}<span>Not in the registry and not a shorthand: check the spelling in foghorn.yaml.</span>{{end}}
+        </p>
+      </div>
+      <div class="lg-actions">
+        {{if .Name}}<a href="/results?show=stored&amp;tech={{.ID}}">Items</a>{{end}}
+        <form method="post" action="/watch/remove">
+          <input type="hidden" name="id" value="{{.ID}}">
+          <button class="btn quiet" aria-label="Stop watching {{.ID}}">Remove</button>
+        </form>
+      </div>
+    </li>
+    {{end}}
+  </ul>
+  {{else}}<p class="muted">Nothing yet. Pick something below.</p>{{end}}
+</section>
+
+<section class="sheet lg-stack">
+  <h2 class="h2">Add</h2>
+  {{if .Options}}
+  <p class="muted">Ready to use, with checked sources:</p>
+  <form method="post" action="/watch/add" class="lg-picks">
+    {{range .Options}}<button class="pick" name="id" value="{{.ID}}">{{.Name}}</button>
+    {{end}}
+  </form>
+  {{end}}
+  <form method="post" action="/watch/add">
+    <label class="lab" for="add-id">A package or a CISA KEV vendor</label>
+    <span class="lg-inline">
+      <input class="in" id="add-id" name="id" required autocomplete="off" placeholder="npm:next, pypi:django, vendor:Fortinet">
+      <button class="btn go">Watch</button>
+    </span>
+    <p class="muted" style="margin-top: 6px">Packages are checked against OSV.dev: npm, pypi, go, cargo, maven, nuget, composer and gem.</p>
+  </form>
+  <p><a href="/technology/new">Something else? Add your own with its blog or status page address.</a></p>
+</section>
+{{template "bottom" .}}{{end}}
+
+{{define "tech"}}{{template "top" .}}
+<h1 class="h1">{{.Title}}</h1>
+{{template "status" .}}
+{{with .Form}}
+<p class="muted"><a href="/technologies">All technologies</a></p>
+{{if .Shorthand}}
+<section class="sheet">
+  <p>{{if .Packages}}Watched through OSV.dev advisories for <code>{{.Packages}}</code>{{if .OSVHealth}} ({{.OSVHealth}}){{end}}.{{else}}Watched through CISA KEV entries for <code>{{.KEV}}</code>{{if .KEVHealth}} ({{.KEVHealth}}){{end}}.{{end}} There is nothing to set up.</p>
+</section>
+{{else}}
+<section>
+  <form method="post" action="/technology" class="sheet lg-stack">
+    <input type="hidden" name="id" value="{{.ID}}">
+    <div><label class="lab" for="name">Name</label><input class="in" id="name" name="name" value="{{.Name}}" required placeholder="Acme Cloud"></div>
+    <fieldset class="lg-stack">
+      <legend class="lab">Feeds</legend>
+      {{range $i, $f := .Feeds}}
+      <div class="lg-feed">
+        <label class="check"><input type="checkbox" name="keep" value="{{$i}}" checked> Read this feed</label>
+        <input class="in" name="feed_url" type="url" value="{{$f.URL}}" aria-label="Feed address">
+        <label class="lab lg-field">Match words <input class="in" name="feed_match" value="{{$f.Match}}" placeholder="empty: every post counts"></label>
+        {{if $f.Health}}<p{{if $f.Failing}} class="alarm"{{else}} class="muted"{{end}}>{{$f.Health}}</p>{{end}}
+        {{if $f.Note}}<p class="lg-hint">{{$f.Note}}</p>{{end}}
+      </div>
+      {{end}}
+      <div class="lg-feed">
+        <label class="lab lg-field">{{if .Feeds}}Add a feed{{else}}Feed{{end}}: a blog, status page or RSS address
+          <input class="in" name="new_url" type="url" placeholder="https://status.acme.example">
+        </label>
+        <label class="lab lg-field">Match words <input class="in" name="new_match" placeholder="security, breach, vulnerability"></label>
+        <p class="muted">Foghorn finds the feed a page links to. Only posts with one of the match words count; leave them empty for a feed that only carries security news.</p>
+      </div>
+      {{range .Execs}}<p class="muted">Also runs <code>{{.}}</code>, set in foghorn.yaml.</p>{{end}}
+    </fieldset>
+    <label class="lab lg-field">Packages checked against OSV.dev, one per line
+      <textarea class="in lg-area" name="packages" rows="2" placeholder="npm:@acme/sdk">{{.Packages}}</textarea>
+      {{if .OSVHealth}}<span class="muted">{{.OSVHealth}}</span>{{end}}
+    </label>
+    <label class="lab lg-field">CISA KEV vendor or vendor/product, one per line
+      <textarea class="in lg-area" name="kev" rows="2" placeholder="Acme">{{.KEV}}</textarea>
+      {{if .KEVHealth}}<span class="muted">{{.KEVHealth}}</span>{{end}}
+    </label>
+    <div class="lg-actions">
+      <button class="btn go">{{if .ID}}Save{{else}}Add and watch{{end}}</button>
+      {{if and .InRegistry (not .Own)}}<span class="muted">From the registry. If you change it, your version is saved in foghorn.yaml.</span>{{end}}
+    </div>
+  </form>
+</section>
+{{if and .InRegistry .Own}}
+<form method="post" action="/technology/reset" class="lg-actions">
+  <input type="hidden" name="id" value="{{.ID}}">
+  <span class="muted">You changed this registry entry.</span>
+  <button class="btn quiet">Use the registry version again</button>
+</form>
+{{end}}
+{{end}}
+{{if .ID}}
+<div class="lg-actions">
+  {{if .Watched}}
+  <form method="post" action="/watch/remove"><input type="hidden" name="id" value="{{.ID}}"><button class="btn quiet">Stop watching</button></form>
+  {{else}}
+  <form method="post" action="/watch/add"><input type="hidden" name="id" value="{{.ID}}"><button class="btn go">Watch</button></form>
+  {{end}}
+</div>
+<section>
+  <p class="lg-footnote"><a href="/results?show=stored&amp;tech={{.ID}}">Everything from {{.Name}}, dropped posts included</a></p>
+</section>
+{{end}}
+{{end}}
+{{template "bottom" .}}{{end}}

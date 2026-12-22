@@ -1,0 +1,11 @@
+id: stalwart
+name: Stalwart Mail Server
+sources:
+  # Stalwart's advisories name no package ecosystem, so OSV does not carry
+  # them; release notes list security fixes.
+  - type: rss
+    url: https://github.com/stalwartlabs/stalwart/releases.atom
+    match: [security, vulnerability, vulnerabilities, CVE, GHSA]
+  - type: rss
+    url: https://stalw.art/blog/rss.xml
+    match: [security advisory, security release, security incident, CVE, breach, breached, compromised, unauthorized access]

@@ -1,0 +1,8 @@
+id: railway
+name: Railway
+sources:
+  # Railway's status page has no feed; incidents and disclosures go to the blog.
+  - type: rss
+    url: https://blog.railway.com/rss.xml
+    match: [security incident, security disclosure, security advisory, breach, breached, unauthorized, unauthorised, unauthenticated, compromise, compromised, vulnerability, vulnerabilities]
+packages: [npm:@railway/cli]

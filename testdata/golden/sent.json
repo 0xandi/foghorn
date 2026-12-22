@@ -1,0 +1,307 @@
+{
+  "type": "alert",
+  "text": "[ALERT] Fortinet\nFortinet FortiOS: Fortinet FortiOS Path Traversal\nFortiOS allows reading files.\nCVE-2100-3333 · actively exploited (CISA KEV)\nhttps://nvd.nist.gov/vuln/detail/CVE-2100-3333",
+  "alert": {
+    "id": 1,
+    "level": "alert",
+    "technology": "vendor:Fortinet",
+    "technology_name": "Fortinet",
+    "title": "Fortinet FortiOS: Fortinet FortiOS Path Traversal",
+    "summary": "FortiOS allows reading files.",
+    "url": "https://nvd.nist.gov/vuln/detail/CVE-2100-3333",
+    "keys": [
+      "CVE-2100-3333"
+    ],
+    "kev": true,
+    "malicious": false,
+    "published": "2100-02-27T00:00:00Z",
+    "source": "kev"
+  }
+}
+{
+  "type": "alert",
+  "text": "[ALERT] Acme Cloud\nSecurity incident: build logs exposed\nSomeone read build logs.\nhttps://acme.example/incident",
+  "alert": {
+    "id": 5,
+    "level": "alert",
+    "technology": "acme",
+    "technology_name": "Acme Cloud",
+    "title": "Security incident: build logs exposed",
+    "summary": "Someone read build logs.",
+    "url": "https://acme.example/incident",
+    "kev": false,
+    "malicious": false,
+    "published": "2100-02-28T00:00:00Z",
+    "source": "acme rss acme.example"
+  }
+}
+{
+  "type": "alert",
+  "text": "[ALERT] Acme Cloud\nWidget firmware lets anyone log in\nThe admin page skips the password check.\nCVE-2100-2222 · HIGH\nhttps://acme.example/advisories/1",
+  "alert": {
+    "id": 7,
+    "level": "alert",
+    "technology": "acme",
+    "technology_name": "Acme Cloud",
+    "title": "Widget firmware lets anyone log in",
+    "summary": "The admin page skips the password check.",
+    "url": "https://acme.example/advisories/1",
+    "keys": [
+      "CVE-2100-2222"
+    ],
+    "severity": "HIGH",
+    "kev": false,
+    "malicious": false,
+    "published": "2100-02-28T12:00:00Z",
+    "source": "acme exec cat"
+  }
+}
+{
+  "type": "alert",
+  "text": "[ALERT] Acme Cloud\nMalicious code in ＠acme/sdk\nSteals tokens.\nMAL-2100-1 · malicious package\nVersions: affects 0.0.16 and 0.0.12\nhttps://osv.dev/vulnerability/MAL-2100-1",
+  "alert": {
+    "id": 9,
+    "level": "alert",
+    "technology": "acme",
+    "technology_name": "Acme Cloud",
+    "title": "Malicious code in ＠acme/sdk",
+    "summary": "Steals tokens.",
+    "url": "https://osv.dev/vulnerability/MAL-2100-1",
+    "keys": [
+      "MAL-2100-1"
+    ],
+    "versions": "affects 0.0.16 and 0.0.12",
+    "kev": false,
+    "malicious": true,
+    "published": "2100-02-28T10:00:00Z",
+    "source": "osv:npm:@acme/sdk"
+  }
+}
+{
+  "type": "alert_update",
+  "text": "[ALERT UPDATE] Acme Cloud\nUpdate: 1 new post from this feed\nSecurity incident: build logs exposed\nSomeone read build logs.\nhttps://acme.example/incident\nNew posts:\n- Unauthorized access: what we know  https://acme.example/followup",
+  "alert": {
+    "id": 5,
+    "level": "alert",
+    "technology": "acme",
+    "technology_name": "Acme Cloud",
+    "title": "Security incident: build logs exposed",
+    "summary": "Someone read build logs.",
+    "url": "https://acme.example/incident",
+    "kev": false,
+    "malicious": false,
+    "published": "2100-02-28T00:00:00Z",
+    "source": "acme rss acme.example",
+    "posts": [
+      {
+        "title": "Unauthorized access: what we know",
+        "url": "https://acme.example/followup"
+      }
+    ]
+  }
+}
+{
+  "type": "alert_update",
+  "text": "[ALERT UPDATE] Acme Cloud\nUpdate: now actively exploited (CISA KEV)\nWidget firmware lets anyone log in\nThe admin page skips the password check.\nCVE-2100-2222 · HIGH · actively exploited (CISA KEV)\nhttps://acme.example/advisories/1",
+  "alert": {
+    "id": 7,
+    "level": "alert",
+    "technology": "acme",
+    "technology_name": "Acme Cloud",
+    "title": "Widget firmware lets anyone log in",
+    "summary": "The admin page skips the password check.",
+    "url": "https://acme.example/advisories/1",
+    "keys": [
+      "CVE-2100-2222"
+    ],
+    "severity": "HIGH",
+    "kev": true,
+    "malicious": false,
+    "published": "2100-02-28T12:00:00Z",
+    "source": "acme exec cat"
+  }
+}
+{
+  "type": "alert",
+  "text": "[ALERT] next (npm)\nCache poisoning in Next.js\nPages may show other users' data.\nGHSA-aaaa, CVE-2100-4444 · HIGH · actively exploited (CISA KEV)\nVersions: fixed in 15.2.3 and 14.2.30\nhttps://osv.dev/vulnerability/GHSA-aaaa",
+  "alert": {
+    "id": 8,
+    "level": "alert",
+    "technology": "npm:next",
+    "technology_name": "next (npm)",
+    "title": "Cache poisoning in Next.js",
+    "summary": "Pages may show other users' data.",
+    "url": "https://osv.dev/vulnerability/GHSA-aaaa",
+    "keys": [
+      "GHSA-aaaa",
+      "CVE-2100-4444"
+    ],
+    "severity": "HIGH",
+    "versions": "fixed in 15.2.3 and 14.2.30",
+    "kev": true,
+    "malicious": false,
+    "published": "2100-02-27T10:00:00Z",
+    "source": "osv:npm:next"
+  }
+}
+{
+  "type": "alert",
+  "text": "[ALERT] next (npm)\nRemote code execution\nRun anything.\nGHSA-bbbb · CRITICAL\nVersions: no fixed version yet\nhttps://osv.dev/vulnerability/GHSA-bbbb",
+  "alert": {
+    "id": 10,
+    "level": "alert",
+    "technology": "npm:next",
+    "technology_name": "next (npm)",
+    "title": "Remote code execution",
+    "summary": "Run anything.",
+    "url": "https://osv.dev/vulnerability/GHSA-bbbb",
+    "keys": [
+      "GHSA-bbbb"
+    ],
+    "severity": "CRITICAL",
+    "versions": "no fixed version yet",
+    "kev": false,
+    "malicious": false,
+    "published": "2100-03-02T00:00:00Z",
+    "source": "osv:npm:next"
+  }
+}
+{
+  "type": "alert",
+  "text": "[ALERT] Acme Cloud\nRemote code execution\nRun anything.\nGHSA-bbbb · CRITICAL\nVersions: affected up to 2.88.2, no fix yet\nhttps://osv.dev/vulnerability/GHSA-bbbb",
+  "alert": {
+    "id": 11,
+    "level": "alert",
+    "technology": "acme",
+    "technology_name": "Acme Cloud",
+    "title": "Remote code execution",
+    "summary": "Run anything.",
+    "url": "https://osv.dev/vulnerability/GHSA-bbbb",
+    "keys": [
+      "GHSA-bbbb"
+    ],
+    "severity": "CRITICAL",
+    "versions": "affected up to 2.88.2, no fix yet",
+    "kev": false,
+    "malicious": false,
+    "published": "2100-03-02T00:00:00Z",
+    "source": "osv:npm:@acme/sdk"
+  }
+}
+{
+  "type": "digest",
+  "text": "Foghorn digest 2100-03-02\n7 new items since 1 Mar 09:00. 5 of 6 sources OK.\n1 post was dropped as not security-related; see the web page, Incoming, Dropped.\n\nSources failing\n- widgets rss down.example (since 1 Mar 09:00): down.example answered 404 Not Found\n\nAcme Cloud\n- [alert] Widget firmware lets anyone log in  https://acme.example/advisories/1\n- [alert] Malicious code in ＠acme/sdk · affects 0.0.16 and 0.0.12  https://osv.dev/vulnerability/MAL-2100-1\n- [alert] Security incident: build logs exposed  https://acme.example/incident\n- [digest] Maintenance window\n- [digest] Release 4.2  https://acme.example/patch\n\nFortinet\n- [alert] Fortinet FortiOS: Fortinet FortiOS Path Traversal  https://nvd.nist.gov/vuln/detail/CVE-2100-3333\n\nnext (npm)\n- [alert] Cache poisoning in Next.js · fixed in 15.2.3 and 14.2.30  https://osv.dev/vulnerability/GHSA-aaaa",
+  "alerts": [
+    {
+      "id": 6,
+      "level": "digest",
+      "technology": "acme",
+      "technology_name": "Acme Cloud",
+      "title": "Maintenance window",
+      "summary": "Security updates on Sunday.",
+      "url": "",
+      "kev": false,
+      "malicious": false,
+      "published": "2100-02-28T13:00:00Z",
+      "source": "acme exec cat"
+    },
+    {
+      "id": 7,
+      "level": "alert",
+      "technology": "acme",
+      "technology_name": "Acme Cloud",
+      "title": "Widget firmware lets anyone log in",
+      "summary": "The admin page skips the password check.",
+      "url": "https://acme.example/advisories/1",
+      "keys": [
+        "CVE-2100-2222"
+      ],
+      "severity": "HIGH",
+      "kev": true,
+      "malicious": false,
+      "published": "2100-02-28T12:00:00Z",
+      "source": "acme exec cat"
+    },
+    {
+      "id": 9,
+      "level": "alert",
+      "technology": "acme",
+      "technology_name": "Acme Cloud",
+      "title": "Malicious code in ＠acme/sdk",
+      "summary": "Steals tokens.",
+      "url": "https://osv.dev/vulnerability/MAL-2100-1",
+      "keys": [
+        "MAL-2100-1"
+      ],
+      "versions": "affects 0.0.16 and 0.0.12",
+      "kev": false,
+      "malicious": true,
+      "published": "2100-02-28T10:00:00Z",
+      "source": "osv:npm:@acme/sdk"
+    },
+    {
+      "id": 5,
+      "level": "alert",
+      "technology": "acme",
+      "technology_name": "Acme Cloud",
+      "title": "Security incident: build logs exposed",
+      "summary": "Someone read build logs.",
+      "url": "https://acme.example/incident",
+      "kev": false,
+      "malicious": false,
+      "published": "2100-02-28T00:00:00Z",
+      "source": "acme rss acme.example"
+    },
+    {
+      "id": 8,
+      "level": "alert",
+      "technology": "npm:next",
+      "technology_name": "next (npm)",
+      "title": "Cache poisoning in Next.js",
+      "summary": "Pages may show other users' data.",
+      "url": "https://osv.dev/vulnerability/GHSA-aaaa",
+      "keys": [
+        "GHSA-aaaa",
+        "CVE-2100-4444"
+      ],
+      "severity": "HIGH",
+      "versions": "fixed in 15.2.3 and 14.2.30",
+      "kev": true,
+      "malicious": false,
+      "published": "2100-02-27T10:00:00Z",
+      "source": "osv:npm:next"
+    },
+    {
+      "id": 4,
+      "level": "digest",
+      "technology": "acme",
+      "technology_name": "Acme Cloud",
+      "title": "Release 4.2",
+      "summary": "Fixes CVE-2100-1111.",
+      "url": "https://acme.example/patch",
+      "kev": false,
+      "malicious": false,
+      "published": "2100-02-27T00:00:00Z",
+      "source": "acme rss acme.example"
+    },
+    {
+      "id": 1,
+      "level": "alert",
+      "technology": "vendor:Fortinet",
+      "technology_name": "Fortinet",
+      "title": "Fortinet FortiOS: Fortinet FortiOS Path Traversal",
+      "summary": "FortiOS allows reading files.",
+      "url": "https://nvd.nist.gov/vuln/detail/CVE-2100-3333",
+      "keys": [
+        "CVE-2100-3333"
+      ],
+      "kev": true,
+      "malicious": false,
+      "published": "2100-02-27T00:00:00Z",
+      "source": "kev"
+    }
+  ],
+  "failing": [
+    "widgets rss down.example"
+  ]
+}

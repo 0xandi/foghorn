@@ -1,0 +1,6 @@
+id: hetzner
+name: Hetzner
+sources:
+  - type: rss
+    url: https://status.hetzner.com/en.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]

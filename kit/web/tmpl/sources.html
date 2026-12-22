@@ -1,0 +1,75 @@
+{{define "sources"}}{{template "top" .}}
+<div style="display: flex; flex-direction: column; gap: 10px"><h1 class="h1">Sources</h1><p class="muted">Delivered and matched count the last 30 days. An item found in two sources counts for both here, but only once everywhere else.</p></div>
+{{template "status" .}}
+{{range .Notices}}{{template "s-notice" .}}{{end}}
+{{- if .None}}<section class="sheet"><p>No sources yet.</p></section>
+{{end}}{{range .Groups}}{{template "s-group" .}}{{end}}
+{{- if or .Add .Settings}}<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px; align-items: start">
+{{with .Add}}{{template "s-add" .}}{{end}}
+{{- with .Settings}}{{template "s-settings" .}}{{end}}
+</div>
+{{end}}{{template "bottom" .}}{{end}}
+
+{{define "s-notice"}}<section class="note" aria-label="Problem"><div>
+{{- if eq .Kind "auth"}}<p><strong>{{.Name}} cannot sign in.</strong> The login was refused on {{.Day}}.</p><p class="muted">Change the secret it reads from the config file, then press Sign in again.</p>
+{{- else if eq .Kind "robots"}}<p><strong>{{.Name}} does not allow reading.</strong> Its robots.txt refused on {{.Day}}.</p>
+{{- else}}<p><strong>{{.Name}} cannot be read.</strong> The last try failed on {{.Day}}: {{.LastError}}.</p>
+{{- end}}</div><form method="post" action="/sources/read" style="display:contents"><input type="hidden" name="sid" value="{{.SID}}"><input type="hidden" name="back" value="{{.Back}}"><button class="btn go" id="retry-{{.SID}}">{{if eq .Kind "auth"}}Sign in again{{else}}Try again{{end}}</button></form></section>
+{{end}}
+
+{{define "s-group"}}<section class="sheet"><h2 class="h2">{{.Title}}</h2><p class="muted" style="margin-bottom: 18px">{{.Note}}</p><div style="overflow-x: auto"><table class="t" style="min-width: 820px"><thead><tr><th scope="col" style="width: 27%">Name</th><th scope="col" style="width: 14%">Status</th><th scope="col" style="width: 13%">Last read</th><th scope="col" style="width: 13%">Next read</th><th scope="col" class="n" style="width: 10%">Delivered</th><th scope="col" class="n" style="width: 10%">Matched</th><th scope="col" style="width: 13%"><br></th></tr></thead><tbody>
+{{range .Rows}}<tr><th scope="row"><a href="/sources?settings={{.SID}}#settings">{{.Name}}</a>{{with .Note}}<br><span class="muted" style="font-weight: 400">{{.}}</span>{{end}}</th><td>
+{{- if eq .Status "running"}}<span style="font-weight: 600">Running</span>
+{{- else if eq .Status "paused"}}<span style="color: var(--mist)">Paused</span>
+{{- else if eq .Status "auth"}}<span style="color: var(--alarm); font-weight: 700">Cannot sign in</span>
+{{- else if eq .Status "robots"}}<span style="color: var(--alarm); font-weight: 700">Not allowed</span>
+{{- else}}<span style="color: var(--alarm); font-weight: 700">Cannot read</span>
+{{- end}}</td><td>{{.Last}}</td><td>{{.Next}}</td><td class="n">{{.Delivered}}</td><td class="n">{{.Matched}}</td><td style="padding: 8px 0 8px 20px; text-align: right"><form method="post" action="/sources/pause" style="display:contents"><input type="hidden" name="sid" value="{{.SID}}"><input type="hidden" name="back" value="{{.Back}}">
+{{- if .Paused}}<input type="hidden" name="paused" value="0"><button class="btn" id="pause-{{.SID}}" aria-label="Start {{.Name}}"{{if .Focus}} autofocus{{end}}>Start</button>
+{{- else}}<input type="hidden" name="paused" value="1"><button class="btn" id="pause-{{.SID}}" aria-label="Pause {{.Name}}"{{if .Focus}} autofocus{{end}}>Pause</button>
+{{- end}}</form></td></tr>
+{{end}}</tbody></table></div></section>
+{{end}}
+
+{{define "s-add"}}<section class="sheet" id="add" style="display: flex; flex-direction: column; gap: 20px"><h2 class="h2">Add a source</h2>
+{{- $org := eq .Scope "organisation"}}
+<form method="get" action="/sources" style="display:contents"><input type="hidden" name="arrival" value="{{.Arrival}}"><div><p class="lab">Type</p><div class="pills" role="group" aria-label="Type"><button class="pill" id="scope-platform" name="scope" value="platform" aria-pressed="{{not $org}}">Platform<b></b></button><button class="pill" id="scope-organisation" name="scope" value="organisation" aria-pressed="{{$org}}">Individual {{flavour.OrgWordsWord}}<b></b></button></div></div></form>
+<form method="post" action="/sources/test" style="display:contents"><input type="hidden" name="scope" value="{{.Scope}}">
+<div><label class="lab" for="nm">{{if $org}}Name of the {{flavour.OrgWordsWord}}{{else}}Name of the platform{{end}}</label><input class="in" id="nm" name="name" value="{{.Name}}"><p class="muted" style="margin-top: 6px">{{if $org}}Everything found here gets this name as its {{flavour.OrgWordsWord}}.{{else}}The {{flavour.OrgWordsWord}} is read from each item.{{end}}</p></div>
+<div><label class="lab" for="ad">Web address</label><input class="in" id="ad" name="url" type="url" placeholder="https://" value="{{.URL}}"></div>
+<div><label class="lab" for="kd">What is there</label><select class="in" id="kd" name="arrival"><option value="page"{{if eq .Arrival "page"}} selected{{end}}>A web page with a list</option><option value="feed"{{if eq .Arrival "feed"}} selected{{end}}>A feed (RSS or Atom)</option><option disabled>A mailbox (set up in the config file)</option><option disabled>An API (built in)</option><option disabled>A script (config file only)</option></select></div>
+{{- if flavour.Kinds}}
+<div><label class="lab" for="ki">{{flavour.KindLabelWord}}</label><select class="in" id="ki" name="kind"><option value="">Not set</option>{{range flavour.Kinds}}<option value="{{.Value}}"{{if eq .Value $.Kind}} selected{{end}}>{{.Name}}</option>{{end}}</select></div>
+{{- end}}
+{{- with .Err}}
+<p class="alarm" role="alert">{{.}}</p>
+{{- end}}
+<button class="btn go" style="align-self: flex-start">Test this address</button></form>
+{{- if .Tested}}{{template "s-found" .}}{{end}}</section>
+{{end}}
+
+{{define "s-found"}}
+{{- if .Fail}}<p class="alarm" role="alert">{{.Fail}}</p>
+{{- else}}<div><h3 class="h3">Found {{.Found}}</h3><ul class="rows">
+{{- range .Entries}}<li style="padding: 14px 0"><h3 style="font: 600 17px/1.4 var(--text); overflow-wrap: break-word; hyphens: auto"><span class="clamp">{{.Title}}</span></h3><p class="muted">{{.Host}}</p></li>{{end}}</ul></div>
+<form method="post" action="/sources/add" style="display:contents"><input type="hidden" name="scope" value="{{.Scope}}"><input type="hidden" name="name" value="{{.Name}}"><input type="hidden" name="url" value="{{.URL}}"><input type="hidden" name="arrival" value="{{.Arrival}}">{{with .Kind}}<input type="hidden" name="kind" value="{{.}}">{{end}}<button class="btn go" style="align-self: flex-start">Add it</button></form>
+{{- end}}
+{{end}}
+
+{{define "s-settings"}}<section class="sheet" id="settings" style="display: flex; flex-direction: column; gap: 20px"><h2 class="h2">{{.Name}} settings</h2>
+<form method="post" action="/sources/settings" style="display:contents" hx-post="/sources/settings" hx-trigger="change" hx-select=".main" hx-target=".main" hx-swap="outerHTML"><input type="hidden" name="sid" value="{{.SID}}">
+<div><label class="lab" for="fr">Read it</label><select class="in" id="fr" name="every">{{range .Every}}<option value="{{.Value}}"{{if .Selected}} selected{{end}}>{{.Text}}</option>{{end}}</select></div>
+{{- if .Asks}}
+<div><label class="lab" for="sc">Ask it for</label><select class="in" id="sc" name="ask"><option value="searches"{{if eq .Ask "searches"}} selected{{end}}>Only what my searches need</option><option value="all"{{if eq .Ask "all"}} selected{{end}}>Every new {{.ItemWord}}</option></select></div>
+{{- end}}
+<noscript><button class="btn">Save settings</button></noscript></form>
+{{- if .Delivered}}
+<p class="muted">{{.Unmatched}} of the {{.Delivered}} delivered matched no search.</p>
+{{- end}}
+{{- if .ReadNow}}
+<form method="post" action="/sources/read" style="display:contents"><input type="hidden" name="sid" value="{{.SID}}"><input type="hidden" name="back" value="{{.Back}}"><button class="btn" id="read-{{.SID}}" style="align-self: flex-start">Read {{.Name}} now</button></form>
+{{- end}}
+{{- if .Config}}
+<p class="muted">To remove it, delete it from the config file.</p>
+{{- end}}</section>
+{{end}}

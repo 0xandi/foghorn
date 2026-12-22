@@ -1,0 +1,7 @@
+id: netcup
+name: netcup
+sources:
+  # German status feed; important notices carry an English title too.
+  - type: rss
+    url: https://www.netcup-status.de/feed/
+    match: [security, vulnerability, vulnerabilities, CVE, unauthorized, breach, compromised, Sicherheitslücke, Sicherheitshinweis, Sicherheitsvorfall, Schwachstelle, kompromittiert]

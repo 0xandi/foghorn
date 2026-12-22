@@ -1,0 +1,12 @@
+ID  LEVEL   SEEN              TECHNOLOGY       MARK        TITLE                                              LINK
+11  alert   2100-03-02 09:00  acme             -           Remote code execution                              https://osv.dev/vulnerability/GHSA-bbbb
+10  alert   2100-03-02 09:00  npm:next         -           Remote code execution                              https://osv.dev/vulnerability/GHSA-bbbb
+3   digest  2100-03-02 09:00  acme             -           New dashboard                                      https://acme.example/dashboard
+6   digest  2100-03-01 09:00  acme             -           Maintenance window                                 
+7   alert   2100-03-01 09:00  acme             -           Widget firmware lets anyone log in                 https://acme.example/advisories/1
+9   alert   2100-03-01 09:00  acme             -           Malicious code in ＠acme/sdk                        https://osv.dev/vulnerability/MAL-2100-1
+5   alert   2100-03-01 09:00  acme             -           Security incident: build logs exposed              https://acme.example/incident
+8   alert   2100-03-01 09:00  npm:next         -           Cache poisoning in Next.js                         https://osv.dev/vulnerability/GHSA-aaaa
+4   digest  2100-03-01 09:00  acme             -           Release 4.2                                        https://acme.example/patch
+1   alert   2100-03-01 09:00  vendor:Fortinet  irrelevant  Fortinet FortiOS: Fortinet FortiOS Path Traversal  https://nvd.nist.gov/vuln/detail/CVE-2100-3333
+2   drop    2100-03-01 09:00  acme             -           We are hiring                                      https://acme.example/hiring

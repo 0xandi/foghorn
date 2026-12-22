@@ -1,0 +1,11 @@
+id: livekit
+name: LiveKit
+sources:
+  - type: rss
+    url: https://status.livekit.io/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+  # The LiveKit blog has no feed; server release notes name security fixes.
+  - type: rss
+    url: https://github.com/livekit/livekit/releases.atom
+    match: [security, vulnerability, vulnerabilities, CVE, GHSA]
+packages: [go:github.com/livekit/livekit-server, npm:livekit-client, npm:livekit-server-sdk, pypi:livekit-agents]

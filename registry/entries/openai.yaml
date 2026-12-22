@@ -1,0 +1,11 @@
+id: openai
+name: OpenAI
+sources:
+  - type: rss
+    url: https://status.openai.com/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+  # News mentions vulnerabilities in product posts, so only incident words count.
+  - type: rss
+    url: https://openai.com/news/rss.xml
+    match: [security incident, data breach, breach, breached, compromise, compromised, unauthorized access, unauthorised access]
+packages: [npm:openai, pypi:openai, npm:@openai/codex]

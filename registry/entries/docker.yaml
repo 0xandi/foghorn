@@ -1,0 +1,11 @@
+id: docker
+name: Docker
+sources:
+  # Items carry no dates, so --since cannot replay them; new ones still count.
+  - type: rss
+    url: https://docs.docker.com/security/security-announcements/index.xml
+  - type: rss
+    url: https://www.dockerstatus.com/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+packages: [go:github.com/docker/docker, go:github.com/moby/moby/v2, go:github.com/docker/cli, go:github.com/docker/compose/v5]
+kev: [Docker]

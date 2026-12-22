@@ -1,0 +1,10 @@
+id: dendrite
+name: Dendrite (Matrix homeserver)
+sources:
+  - type: rss
+    url: https://matrix.org/category/security/atom.xml
+  - type: rss
+    url: https://github.com/element-hq/dendrite/releases.atom
+    match: [security, vulnerability, vulnerabilities, CVE, GHSA]
+# The module moved from matrix-org to element-hq; OSV records use both paths.
+packages: [go:github.com/element-hq/dendrite, go:github.com/matrix-org/dendrite]

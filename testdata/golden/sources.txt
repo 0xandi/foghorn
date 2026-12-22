@@ -1,0 +1,7 @@
+SOURCE                                               LAST SUCCESS      FAILURES  LAST ERROR
+exec:acme:cat testdata/golden/exec.json              2100-03-02 09:00  0         
+kev                                                  2100-03-02 09:00  0         
+osv:npm                                              2100-03-02 09:00  0         
+rss:acme:https://acme.example/feed.xml?token=s3cret  2100-03-02 09:00  0         
+rss:widgets:https://down.example/feed.xml            never             2         down.example answered 404 Not Found
+rss:widgets:https://widgets.example/feed.xml         2100-03-02 09:00  0         

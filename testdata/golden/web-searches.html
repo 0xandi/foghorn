@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Searches · Foghorn</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/foghorn.css">
+<link rel="stylesheet" href="/static/kit.css">
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"refreshOnHistoryMiss":true,"scrollIntoViewOnBoost":false,"selfRequestsOnly":true,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<div class="fh" hx-boost="true">
+<header class="rail"><p class="mark">Foghorn<span>Security</span></p>
+<nav aria-label="Main">
+<a href="/" hx-boost="false">Dashboard</a>
+<a href="/results" hx-boost="false">Incoming</a>
+<a href="/favourites" hx-boost="false">Favourites</a>
+<a href="/searches" hx-boost="false" aria-current="page">Searches</a>
+<a href="/sources" hx-boost="false">Sources</a>
+<a href="/technologies" hx-boost="false">Technologies</a>
+</nav></header>
+<main class="main">
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><h1 class="h1">Searches</h1><button class="btn go" id="new-search" form="sn">New search</button><form id="sn" method="get" action="/searches/new" style="display:contents"></form><form id="sg" method="get" action="/searches" style="display:contents"></form><form id="se" method="get" action="/searches/edit" style="display:contents"></form></div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 20px">
+<article class="card" data-off="false">
+<div style="display: flex; justify-content: space-between; gap: 8px; min-height: 58px"><h2 class="dim" style="font: 700 21px/1.3 var(--text); padding-top: 6px">Acme Cloud</h2></div>
+
+<dl class="dim" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">New</dt><dd class="num" style="font-size: 38px">2</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">Open now</dt><dd class="num" style="font-size: 38px">7</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">In 30 days</dt><dd class="num" style="font-size: 38px">7</dd></div></dl>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto"><p class="muted">Alerts at once, the rest daily</p><a class="btn quiet" href="/technology?id=acme" aria-label="Settings for Acme Cloud">Settings</a></div>
+</article><article class="card" data-off="false">
+<div style="display: flex; justify-content: space-between; gap: 8px; min-height: 58px"><h2 class="dim" style="font: 700 21px/1.3 var(--text); padding-top: 6px">next (npm)</h2></div>
+
+<dl class="dim" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">New</dt><dd class="num" style="font-size: 38px">1</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">Open now</dt><dd class="num" style="font-size: 38px">2</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">In 30 days</dt><dd class="num" style="font-size: 38px">2</dd></div></dl>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto"><p class="muted">Alerts at once, the rest daily</p><a class="btn quiet" href="/technology?id=npm%3Anext" aria-label="Settings for next (npm)">Settings</a></div>
+</article><article class="card" data-off="false">
+<div style="display: flex; justify-content: space-between; gap: 8px; min-height: 58px"><h2 class="dim" style="font: 700 21px/1.3 var(--text); padding-top: 6px">Fortinet</h2></div>
+
+<dl class="dim" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">New</dt><dd class="num" style="font-size: 38px">0</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">Open now</dt><dd class="num" style="font-size: 38px">1</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">In 30 days</dt><dd class="num" style="font-size: 38px">1</dd></div></dl>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto"><p class="muted">Alerts at once, the rest daily</p><a class="btn quiet" href="/technology?id=vendor%3AFortinet" aria-label="Settings for Fortinet">Settings</a></div>
+</article><article class="card" data-off="false">
+<div style="display: flex; justify-content: space-between; gap: 8px; min-height: 58px"><h2 class="dim" style="font: 700 21px/1.3 var(--text); padding-top: 6px">Widgets</h2></div>
+
+<dl class="dim" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">New</dt><dd class="num" style="font-size: 38px">0</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">Open now</dt><dd class="num" style="font-size: 38px">0</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">In 30 days</dt><dd class="num" style="font-size: 38px">0</dd></div></dl>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto"><p class="muted">Alerts at once, the rest daily</p><a class="btn quiet" href="/technology?id=widgets" aria-label="Settings for Widgets">Settings</a></div>
+</article></div>
+
+<footer class="muted">Foghorn · <a href="https://github.com/0xandi/foghorn" rel="noreferrer">Source code</a></footer>
+</main></div>
+</body>
+</html>

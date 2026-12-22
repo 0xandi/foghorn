@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Example status</title>
+  <id>urn:example:status</id>
+  <updated>2026-10-22T10:00:00Z</updated>
+  <entry>
+    <title type="html">Breach &lt;em&gt;notice&lt;/em&gt;</title>
+    <id>tag:example.com,2026:incident-7</id>
+    <link rel="alternate" href="https://status.example.com/incidents/7"/>
+    <published>2026-10-21T12:00:00Z</published>
+    <updated>2026-10-22T09:00:00Z</updated>
+    <summary>Summary text</summary>
+    <content type="html">&lt;h2&gt;Update&lt;/h2&gt;&lt;p&gt;Investigating.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Maintenance</title>
+    <id>tag:example.com,2026:maint-1</id>
+    <link href="https://status.example.com/maint/1"/>
+    <updated>2026-10-20T08:00:00+02:00</updated>
+    <summary>Planned work.</summary>
+  </entry>
+</feed>

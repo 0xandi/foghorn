@@ -1,0 +1,5 @@
+id: postgresql
+name: PostgreSQL
+sources:
+  - type: rss
+    url: https://www.postgresql.org/news/security.rss

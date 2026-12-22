@@ -1,0 +1,63 @@
+{{define "searches"}}{{template "top" .}}
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px"><h1 class="h1">Searches</h1><button class="btn go" id="new-search" form="sn"{{if eq .Focus "new-search"}} autofocus{{end}}>New search</button><form id="sn" method="get" action="/searches/new" style="display:contents"></form><form id="sg" method="get" action="/searches" style="display:contents"></form><form id="se" method="get" action="/searches/edit" style="display:contents"></form></div>
+{{template "status" .}}
+{{if .Cards}}<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 20px">
+{{range .Cards}}{{template "q-card" .}}{{end}}</div>
+{{else}}<p>No searches yet. A search picks what your sources deliver.</p>
+{{end}}{{with .Undo}}{{template "undo" .}}
+{{end}}{{template "bottom" .}}{{with .Modal}}{{template "q-modal" .}}{{template "end" $}}{{end}}{{end}}
+
+{{define "q-card"}}<article class="card" data-off="{{.Paused}}">
+<div style="display: flex; justify-content: space-between; gap: 8px; min-height: 58px"><h2 class="dim" style="font: 700 21px/1.3 var(--text); padding-top: 6px">{{.Name}}</h2>{{if not .Managed}}<button class="icon" type="submit" id="menu-{{.ID}}" name="menu" value="{{if not .Menu}}{{.ID}}{{end}}" form="sg" aria-label="Menu for {{.Name}}" aria-expanded="{{.Menu}}" aria-controls="m-{{.ID}}" style="margin-right: -10px"{{if eq .Focus (printf "menu-%d" .ID)}} autofocus{{end}}>{{template "svg-dots"}}</button>{{end}}</div>
+{{if and .Menu (not .Managed)}}<div class="menu" id="m-{{.ID}}">
+<form method="post" action="/searches/pause" style="display:contents"><input type="hidden" name="id" value="{{.ID}}"><input type="hidden" name="paused" value="{{if .Paused}}0{{else}}1{{end}}"><button>{{if .Paused}}Resume{{else}}Pause{{end}}</button></form>
+<form method="post" action="/searches/delete" style="display:contents"><input type="hidden" name="id" value="{{.ID}}"><button style="color: var(--alarm)">Delete</button></form>
+</div>{{end}}
+<dl class="dim" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">New</dt><dd class="num" style="font-size: 38px">{{.Count.New}}</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">Open now</dt><dd class="num" style="font-size: 38px">{{.Count.Open}}</dd></div><div style="display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 6px"><dt class="muted">In 30 days</dt><dd class="num" style="font-size: 38px">{{.Count.Month}}</dd></div></dl>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto"><p class="muted">{{.Tell}}</p>{{if .Managed}}{{with .URL}}<a class="btn quiet" href="{{.}}" aria-label="Settings for {{$.Name}}">Settings</a>{{end}}{{else}}<button class="btn quiet" type="submit" id="settings-{{.ID}}" name="id" value="{{.ID}}" form="se" aria-label="Settings for {{.Name}}"{{if eq .Focus (printf "settings-%d" .ID)}} autofocus{{end}}>Settings</button>{{end}}</div>
+</article>{{end}}
+
+{{define "q-modal"}}<div class="fh veil" style="background: rgba(5,8,8,.74)"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+<form method="post" action="/searches/save" id="sf" hx-post="/searches/preview" hx-trigger="change, keyup changed delay:400ms" hx-target="#preview" hx-select="#preview" hx-swap="outerHTML">
+<button class="vh" tabindex="-1" aria-hidden="true" name="op" value="add" formaction="/searches/draft" hx-post="/searches/draft" hx-target="body" hx-select="unset" hx-swap="unset">Add</button>
+<input type="hidden" name="id" value="{{if .ID}}{{.ID}}{{end}}"><input type="hidden" name="opener" value="{{.Opener}}">
+<div style="display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 16px 28px; border-bottom: 1px solid var(--line)"><h2 class="h2" id="mt">{{.Heading}}</h2><button class="icon" data-close form="mclose" aria-label="Close">{{template "svg-cross"}}</button></div>
+<div style="display: flex; flex-wrap: wrap">
+<div style="flex: 3 1 400px; min-width: 0; padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 22px">
+<div><label class="lab" for="nm">Name</label><input class="in" id="nm" name="name" value="{{.Name}}"{{if eq .Focus "nm"}} autofocus{{end}}></div>
+{{range .Choices}}{{template "q-pills" .}}{{end}}
+<div><label class="lab" for="words">Any of these words</label><div style="display: flex; flex-wrap: wrap; gap: 8px">{{range .Words}}<input type="hidden" name="words" value="{{.}}"><span class="word">{{.}}<button name="op" value="drop:words:{{.}}" formaction="/searches/draft" hx-post="/searches/draft" hx-target="body" hx-select="unset" hx-swap="unset" aria-label="Remove {{.}}">{{template "svg-chip-x"}}</button></span>{{end}}<input class="in" id="words" name="words_new" placeholder="Add a word" value="{{.WordsNew}}" style="flex: 1 1 180px; width: auto; min-width: 0"{{if eq .Focus "words"}} autofocus{{end}}><button class="btn" name="op" value="add" formaction="/searches/draft" hx-post="/searches/draft" hx-target="body" hx-select="unset" hx-swap="unset" style="min-height: 44px">Add</button></div>
+{{with .WordsErr}}<p class="alarm" role="alert" style="margin-top: 6px">{{.}}</p>{{end}}<p class="muted" style="margin-top: 6px">Whole words. End a word with * to find longer words too: storm* finds stormwater.</p></div>
+<div><label class="lab" for="not_">None of these words</label><div style="display: flex; flex-wrap: wrap; gap: 8px">{{range .Not}}<input type="hidden" name="not" value="{{.}}"><span class="word">{{.}}<button name="op" value="drop:not:{{.}}" formaction="/searches/draft" hx-post="/searches/draft" hx-target="body" hx-select="unset" hx-swap="unset" aria-label="Remove {{.}}">{{template "svg-chip-x"}}</button></span>{{end}}<input class="in" id="not_" name="not_new" placeholder="Add a word to exclude" value="{{.NotNew}}" style="flex: 1 1 180px; width: auto; min-width: 0"{{if eq .Focus "not_"}} autofocus{{end}}><button class="btn" name="op" value="add" formaction="/searches/draft" hx-post="/searches/draft" hx-target="body" hx-select="unset" hx-swap="unset" style="min-height: 44px">Add</button></div>
+{{with .NotErr}}<p class="alarm" role="alert" style="margin-top: 6px">{{.}}</p>{{end}}</div>
+{{with .Codes}}{{template "q-pills" .}}{{end}}
+{{if .OrgLabel}}<div><label class="lab" for="by">{{.OrgLabel}}</label><input class="in" id="by" name="orgs" placeholder="Anyone" value="{{.Org}}">{{range .OrgMore}}<input type="hidden" name="orgs" value="{{.}}">{{end}}</div>{{end}}
+{{with .Places}}{{template "q-pills" .}}{{end}}
+{{if or .Amounts .Days}}<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 16px">{{if .Amounts}}<div><label class="lab" for="mn">{{.AmountLabel}}</label><select class="in" id="mn" name="min_amount">{{range .Amounts}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Label}}</option>{{end}}</select></div>{{end}}{{if .Days}}<div><label class="lab" for="dy">{{.DaysLabel}}</label><select class="in" id="dy" name="min_days">{{range .Days}}<option value="{{.Value}}"{{if .On}} selected{{end}}>{{.Label}}</option>{{end}}</select></div>{{end}}</div>
+{{end}}{{if .HasAmount}}<input type="hidden" name="no_amount_set" value="1"><label class="check" style="margin-top: -10px"><input type="checkbox" name="no_amount" value="1"{{if .NoAmount}} checked{{end}}>Include {{flavour.ItemsWord}} that state no {{flavour.AmountWord}}</label>
+{{end}}{{with .Platforms}}{{template "q-pills" .}}{{end}}
+{{if and .SourcesErr (not .Organisations)}}<p class="alarm" role="alert">{{.SourcesErr}}</p>
+{{end}}{{with .Organisations}}{{template "q-pills" .}}{{end}}
+{{if and .SourcesErr .Organisations}}<p class="alarm" role="alert">{{.SourcesErr}}</p>
+{{end}}{{template "q-pills" .Tell}}
+</div>
+{{template "q-preview" .Preview}}
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; padding: 16px 28px; border-top: 1px solid var(--line)"><button class="btn quiet" form="mclose">Cancel</button><button class="btn go">Save search</button></div>
+</form>
+<form id="mclose" method="get" action="/searches"><input type="hidden" name="focus" value="{{.Opener}}"></form>
+</div></div>
+{{end}}
+
+{{define "q-pills"}}<div>{{range .Pills}}{{if .On}}<input type="hidden" name="{{$.List}}" value="{{.Value}}">{{end}}{{end}}<p class="lab">{{.Label}}</p><div class="pills" role="group" aria-label="{{.Label}}">{{range .Pills}}<button class="pill" id="{{.ID}}" name="op" value="{{$.Op}}:{{$.List}}:{{.Value}}" formaction="/searches/draft" hx-post="/searches/draft" hx-target="body" hx-select="unset" hx-swap="unset" aria-pressed="{{.On}}"{{if .Focus}} autofocus{{end}}>{{.Label}}<b></b></button>{{end}}</div>
+{{with .Note}}<p class="muted" style="margin-top: 6px">{{.}}</p>{{end}}{{with .Err}}<p class="alarm" role="alert" style="margin-top: 6px">{{.}}</p>{{end}}</div>
+{{end}}
+
+{{define "q-preview"}}<section aria-label="Preview" id="preview" style="flex: 2 1 280px; min-width: 0; padding: 24px 28px; background: var(--night)">
+<p style="display: flex; align-items: center; gap: 12px" role="status"><span class="num" style="font-size: 60px">{{.Count}}</span><span class="h3">of {{.Open}} open {{flavour.ItemsWord}} match</span></p>
+{{with .Err}}<p class="alarm" role="alert">{{.}}</p>
+{{end}}{{if .Hits}}<ul class="rows" style="margin-top: 10px">
+{{range .Hits}}<li style="padding: 14px 0"><h3{{with .Item.Lang}} lang="{{.}}"{{end}} style="font: 600 17px/1.4 var(--text); overflow-wrap: break-word; hyphens: auto"><span class="clamp">{{titleMark .Item.Title .Hit}}</span></h3><p class="muted">{{sentence .Hit}}</p>{{if qDrop .Hit}}<button class="btn quiet" style="padding: 0" name="op" value="drop:words:{{.Hit.Word}}" formaction="/searches/draft" hx-post="/searches/draft" hx-target="body" hx-select="unset" hx-swap="unset">Wrong match? Remove “{{.Hit.Word}}”</button>{{end}}</li>
+{{end}}</ul>
+{{end}}{{if gt .More 0}}<p class="muted" style="padding-top: 14px">And {{.More}} more.</p>
+{{end}}</section>{{end}}

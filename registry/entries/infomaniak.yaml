@@ -1,0 +1,7 @@
+id: infomaniak
+name: Infomaniak
+sources:
+  # Infomaniak's status pages have no feed; the news blog is the only one.
+  - type: rss
+    url: https://news.infomaniak.com/en/feed/
+    match: [security incident, data breach, breach, breached, compromise, compromised, unauthorized access, unauthorised access, vulnerability, vulnerabilities]

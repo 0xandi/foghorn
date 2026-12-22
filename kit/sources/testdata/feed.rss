@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Example blog</title>
+  <link>https://example.com/</link>
+  <description>Posts</description>
+  <item>
+    <title>Security incident on 21 Oct &amp;amp; follow-up</title>
+    <link>https://example.com/blog/incident</link>
+    <guid isPermaLink="false">post-1</guid>
+    <pubDate>Tue, 21 Oct 2026 18:00:00 +0000</pubDate>
+    <description>Short description</description>
+    <content:encoded><![CDATA[<p>We detected <b>unauthorized</b> access.</p><script>alert(1)</script><p>Rotate&nbsp;your tokens.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>New dashboard</title>
+    <link>https://example.com/blog/dashboard</link>
+    <description>&lt;p&gt;A nicer dashboard.&lt;/p&gt;</description>
+  </item>
+  <item>
+    <title>Title only</title>
+  </item>
+  <item>
+    <description>No guid, link or title: skipped</description>
+  </item>
+</channel>
+</rss>

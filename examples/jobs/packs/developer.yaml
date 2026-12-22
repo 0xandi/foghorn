@@ -1,0 +1,12 @@
+name: Developer jobs
+searches:
+  - name: Go developer
+    words: [golang, go developer]
+    not: [senior]
+    kinds: [job, freelance]
+    min_amount: 50000
+    notify: now
+  - name: Internships on the board
+    kinds: [internship]
+    sources: [Job board]
+    notify: summary

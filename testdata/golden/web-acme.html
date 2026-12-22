@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acme Cloud · Foghorn</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/foghorn.css">
+<link rel="stylesheet" href="/static/kit.css">
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"refreshOnHistoryMiss":true,"scrollIntoViewOnBoost":false,"selfRequestsOnly":true,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<div class="fh" hx-boost="true">
+<header class="rail"><p class="mark">Foghorn<span>Security</span></p>
+<nav aria-label="Main">
+<a href="/" hx-boost="false">Dashboard</a>
+<a href="/results" hx-boost="false">Incoming</a>
+<a href="/favourites" hx-boost="false">Favourites</a>
+<a href="/searches" hx-boost="false">Searches</a>
+<a href="/sources" hx-boost="false">Sources</a>
+<a href="/technologies" hx-boost="false" aria-current="page">Technologies</a>
+</nav></header>
+<main class="main">
+
+<h1 class="h1">Acme Cloud</h1>
+
+
+<p class="muted"><a href="/technologies">All technologies</a></p>
+
+<section>
+  <form method="post" action="/technology" class="sheet lg-stack">
+    <input type="hidden" name="id" value="acme">
+    <div><label class="lab" for="name">Name</label><input class="in" id="name" name="name" value="Acme Cloud" required placeholder="Acme Cloud"></div>
+    <fieldset class="lg-stack">
+      <legend class="lab">Feeds</legend>
+      
+      <div class="lg-feed">
+        <label class="check"><input type="checkbox" name="keep" value="0" checked> Read this feed</label>
+        <input class="in" name="feed_url" type="url" value="https://acme.example/feed.xml?token=s3cret" aria-label="Feed address">
+        <label class="lab lg-field">Match words <input class="in" name="feed_match" value="security, vulnerability" placeholder="empty: every post counts"></label>
+        <p class="muted">OK, checked 2 Mar 09:00</p>
+        
+      </div>
+      
+      <div class="lg-feed">
+        <label class="lab lg-field">Add a feed: a blog, status page or RSS address
+          <input class="in" name="new_url" type="url" placeholder="https://status.acme.example">
+        </label>
+        <label class="lab lg-field">Match words <input class="in" name="new_match" placeholder="security, breach, vulnerability"></label>
+        <p class="muted">Foghorn finds the feed a page links to. Only posts with one of the match words count; leave them empty for a feed that only carries security news.</p>
+      </div>
+      <p class="muted">Also runs <code>cat</code>, set in foghorn.yaml.</p>
+    </fieldset>
+    <label class="lab lg-field">Packages checked against OSV.dev, one per line
+      <textarea class="in lg-area" name="packages" rows="2" placeholder="npm:@acme/sdk">npm:@acme/sdk</textarea>
+      <span class="muted">OK, checked 2 Mar 09:00</span>
+    </label>
+    <label class="lab lg-field">CISA KEV vendor or vendor/product, one per line
+      <textarea class="in lg-area" name="kev" rows="2" placeholder="Acme">Acme/Widget</textarea>
+      <span class="muted">OK, checked 2 Mar 09:00</span>
+    </label>
+    <div class="lg-actions">
+      <button class="btn go">Save</button>
+      
+    </div>
+  </form>
+</section>
+
+
+
+<div class="lg-actions">
+  
+  <form method="post" action="/watch/remove"><input type="hidden" name="id" value="acme"><button class="btn quiet">Stop watching</button></form>
+  
+</div>
+<section>
+  <p class="lg-footnote"><a href="/results?show=stored&amp;tech=acme">Everything from Acme Cloud, dropped posts included</a></p>
+</section>
+
+
+
+<footer class="muted">Foghorn · <a href="https://github.com/0xandi/foghorn" rel="noreferrer">Source code</a></footer>
+</main></div>
+</body>
+</html>

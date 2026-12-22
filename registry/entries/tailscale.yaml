@@ -1,0 +1,9 @@
+id: tailscale
+name: Tailscale
+sources:
+  - type: rss
+    url: https://tailscale.com/security-bulletins/index.xml
+  - type: rss
+    url: https://status.tailscale.com/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+packages: [go:tailscale.com]

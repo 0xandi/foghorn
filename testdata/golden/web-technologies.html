@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technologies · Foghorn</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/foghorn.css">
+<link rel="stylesheet" href="/static/kit.css">
+<meta name="htmx-config" content='{"allowEval":false,"includeIndicatorStyles":false,"historyCacheSize":0,"refreshOnHistoryMiss":true,"scrollIntoViewOnBoost":false,"selfRequestsOnly":true,"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"422","swap":true},{"code":"[45]..","swap":false,"error":true}]}'>
+<script src="/static/htmx.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+
+<div class="fh" hx-boost="true">
+<header class="rail"><p class="mark">Foghorn<span>Security</span></p>
+<nav aria-label="Main">
+<a href="/" hx-boost="false">Dashboard</a>
+<a href="/results" hx-boost="false">Incoming</a>
+<a href="/favourites" hx-boost="false">Favourites</a>
+<a href="/searches" hx-boost="false">Searches</a>
+<a href="/sources" hx-boost="false">Sources</a>
+<a href="/technologies" hx-boost="false" aria-current="page">Technologies</a>
+</nav></header>
+<main class="main">
+
+<h1 class="h1">Technologies</h1>
+
+<section class="sheet">
+  <h2 class="h2">Watching</h2>
+  <p class="muted">All sources: 1 of 6 sources failing</p>
+  
+  <ul class="rows lg-techs">
+    
+    <li>
+      <div>
+        <a class="lg-name" href="/technology?id=acme">Acme Cloud</a>
+        <code>acme</code> <span class="lg-yours">yours</span>
+        <p class="lg-meta">
+          <span>2 feeds · 1 package · CISA KEV</span><span>OK, checked 2 Mar 09:00</span>
+          
+        </p>
+      </div>
+      <div class="lg-actions">
+        <a href="/results?show=stored&amp;tech=acme">Items</a>
+        <form method="post" action="/watch/remove">
+          <input type="hidden" name="id" value="acme">
+          <button class="btn quiet" aria-label="Stop watching acme">Remove</button>
+        </form>
+      </div>
+    </li>
+    
+    <li>
+      <div>
+        <a class="lg-name" href="/technology?id=npm%3anext">next (npm)</a>
+        <code>npm:next</code>
+        <p class="lg-meta">
+          <span>1 package</span><span>OK, checked 2 Mar 09:00</span>
+          
+        </p>
+      </div>
+      <div class="lg-actions">
+        <a href="/results?show=stored&amp;tech=npm%3anext">Items</a>
+        <form method="post" action="/watch/remove">
+          <input type="hidden" name="id" value="npm:next">
+          <button class="btn quiet" aria-label="Stop watching npm:next">Remove</button>
+        </form>
+      </div>
+    </li>
+    
+    <li>
+      <div>
+        <a class="lg-name" href="/technology?id=vendor%3aFortinet">Fortinet</a>
+        <code>vendor:Fortinet</code>
+        <p class="lg-meta">
+          <span>CISA KEV</span><span>OK, checked 2 Mar 09:00</span>
+          
+        </p>
+      </div>
+      <div class="lg-actions">
+        <a href="/results?show=stored&amp;tech=vendor%3aFortinet">Items</a>
+        <form method="post" action="/watch/remove">
+          <input type="hidden" name="id" value="vendor:Fortinet">
+          <button class="btn quiet" aria-label="Stop watching vendor:Fortinet">Remove</button>
+        </form>
+      </div>
+    </li>
+    
+    <li>
+      <div>
+        <a class="lg-name" href="/technology?id=widgets">Widgets</a>
+        <code>widgets</code> <span class="lg-yours">yours</span>
+        <p class="lg-meta">
+          <span>2 feeds</span><span class="alarm">1 of 2 sources failing</span><span class="lg-hint">a feed may have moved</span>
+          
+        </p>
+      </div>
+      <div class="lg-actions">
+        <a href="/results?show=stored&amp;tech=widgets">Items</a>
+        <form method="post" action="/watch/remove">
+          <input type="hidden" name="id" value="widgets">
+          <button class="btn quiet" aria-label="Stop watching widgets">Remove</button>
+        </form>
+      </div>
+    </li>
+    
+    <li>
+      <div>
+        <strong class="lg-name alarm">Unknown</strong>
+        <code>nosuch</code>
+        <p class="lg-meta">
+          <span>Not in the registry and not a shorthand: check the spelling in foghorn.yaml.</span>
+        </p>
+      </div>
+      <div class="lg-actions">
+        
+        <form method="post" action="/watch/remove">
+          <input type="hidden" name="id" value="nosuch">
+          <button class="btn quiet" aria-label="Stop watching nosuch">Remove</button>
+        </form>
+      </div>
+    </li>
+    
+  </ul>
+  
+</section>
+
+<section class="sheet lg-stack">
+  <h2 class="h2">Add</h2>
+  
+  <p class="muted">Ready to use, with checked sources:</p>
+  <form method="post" action="/watch/add" class="lg-picks">
+                                                                                    
+  </form>
+  
+  <form method="post" action="/watch/add">
+    <label class="lab" for="add-id">A package or a CISA KEV vendor</label>
+    <span class="lg-inline">
+      <input class="in" id="add-id" name="id" required autocomplete="off" placeholder="npm:next, pypi:django, vendor:Fortinet">
+      <button class="btn go">Watch</button>
+    </span>
+    <p class="muted" style="margin-top: 6px">Packages are checked against OSV.dev: npm, pypi, go, cargo, maven, nuget, composer and gem.</p>
+  </form>
+  <p><a href="/technology/new">Something else? Add your own with its blog or status page address.</a></p>
+</section>
+
+<footer class="muted">Foghorn · <a href="https://github.com/0xandi/foghorn" rel="noreferrer">Source code</a></footer>
+</main></div>
+</body>
+</html>

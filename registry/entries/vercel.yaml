@@ -1,0 +1,11 @@
+id: vercel
+name: Vercel
+sources:
+  # Knowledge base feed; security bulletins live under /kb/bulletin/.
+  - type: rss
+    url: https://vercel.com/kb/kb-feed
+    match: [security incident, security advisory, security bulletin, security release, vulnerability, vulnerabilities, CVE, breach, breached, compromise, compromised, unauthorized, unauthorised, takeover]
+  - type: rss
+    url: https://www.vercel-status.com/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+packages: [npm:vercel]

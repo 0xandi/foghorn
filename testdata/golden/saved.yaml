@@ -1,0 +1,47 @@
+# what the golden tests watch
+watch:
+  - acme
+  - npm:next
+  - vendor:Fortinet
+  - widgets
+  - pypi:django
+  - vendor:Acme/Widget
+  - blog
+technologies:
+  - id: acme
+    name: Acme
+    sources:
+      - type: rss
+        url: https://acme.example/feed.xml?token=s3cret
+        match:
+          - security
+          - breach
+      - type: rss
+        url: https://widgets.example/feed.xml
+        match:
+          - incident
+      - type: exec
+        command:
+          - cat
+          - testdata/golden/exec.json
+    packages:
+      - npm:@acme/sdk
+      - pypi:acme-tools
+    kev:
+      - Acme/Widget
+      - Acme/Gadget
+  - id: widgets
+    name: Widgets
+    sources:
+      - type: rss
+        url: https://widgets.example/feed.xml
+      - type: rss
+        url: https://down.example/feed.xml
+  - id: blog
+    name: A Blog
+    sources:
+      - type: rss
+        url: https://blog.example/feed.xml
+        match:
+          - security
+          - breach

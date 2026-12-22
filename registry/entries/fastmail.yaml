@@ -1,0 +1,10 @@
+id: fastmail
+name: Fastmail
+sources:
+  - type: rss
+    url: https://fastmailstatus.com/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+  # The blog often explains phishing and breaches in general; only incident words count.
+  - type: rss
+    url: https://www.fastmail.com/blog/feed.xml
+    match: [security incident, data breach, unauthorized access, unauthorised access]

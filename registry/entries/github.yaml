@@ -1,0 +1,11 @@
+id: github
+name: GitHub
+sources:
+  - type: rss
+    url: https://www.githubstatus.com/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+  # The blog covers security news in general, so only incident words count.
+  - type: rss
+    url: https://github.blog/feed/
+    match: [security incident, security alert, data breach, breach, breached, unauthorized access, unauthorised access]
+packages: [go:github.com/cli/cli/v2]

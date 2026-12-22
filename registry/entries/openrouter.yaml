@@ -1,0 +1,10 @@
+id: openrouter
+name: OpenRouter
+sources:
+  - type: rss
+    url: https://status.openrouter.ai/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+  - type: rss
+    url: https://openrouter.ai/blog/feed.xml
+    match: [security incident, data breach, breach, breached, compromise, compromised, unauthorized access, unauthorised access, vulnerability, vulnerabilities]
+packages: [npm:@openrouter/sdk, npm:@openrouter/ai-sdk-provider]

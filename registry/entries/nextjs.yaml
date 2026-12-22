@@ -1,0 +1,9 @@
+id: nextjs
+name: Next.js
+sources:
+  - type: rss
+    url: https://nextjs.org/feed.xml
+    match: [security, vulnerability, vulnerabilities, CVE]
+packages: [npm:next]
+# React2Shell (CVE-2025-55182); its KEV entry names the rejected Next.js CVE-2025-66478.
+kev: [Meta/React Server Components]

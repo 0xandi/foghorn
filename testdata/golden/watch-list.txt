@@ -1,0 +1,6 @@
+ID               NAME        WATCHES
+acme             Acme Cloud  2 feeds, 1 package, KEV Acme/Widget
+npm:next         next (npm)  1 package
+vendor:Fortinet  Fortinet    KEV Fortinet
+widgets          Widgets     2 feeds
+nosuch           UNKNOWN     unknown technology "nosuch": not in the registry or your own technologies, and not a shorthand like npm:next or vendor:Fortinet

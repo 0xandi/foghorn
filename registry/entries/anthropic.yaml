@@ -1,0 +1,8 @@
+id: anthropic
+name: Anthropic
+sources:
+  # anthropic.com has no news feed; status.anthropic.com redirects here.
+  - type: rss
+    url: https://status.claude.com/history.atom
+    match: [security incident, unauthorized, unauthorised, breach, breached, compromise, compromised, vulnerability, vulnerabilities]
+packages: [npm:@anthropic-ai/sdk, pypi:anthropic, npm:@anthropic-ai/claude-code]

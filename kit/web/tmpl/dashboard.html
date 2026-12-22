@@ -1,0 +1,25 @@
+{{define "dashboard"}}{{template "top" .}}
+<div style="display: flex; flex-direction: column; gap: 10px"><h1 class="h1">{{.Headline}}</h1>
+{{range .Failing}}<p class="muted"><span class="alarm">{{.Name}} {{if eq .Kind "auth"}}cannot sign in.{{else if eq .Kind "robots"}}does not allow reading.{{else}}cannot be read.{{end}}</span> Nothing has been read there since {{.Since}}. <a href="/sources">Fix it in Sources</a></p>
+{{end}}{{template "status" .}}</div>
+{{if flavour.Deadline}}<section class="sheet" aria-label="Deadlines" style="display: flex; flex-wrap: wrap; gap: 24px 40px">
+<form id="cal" method="get" action="/" style="display:contents"><input type="hidden" name="shift" value="{{.Shift}}">
+<div style="flex: 1 1 300px; max-width: 340px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; margin: -8px -8px 0"><button class="icon" id="cal-prev" name="shift" value="{{.Earlier}}" aria-label="Four weeks earlier">{{template "svg-left"}}</button><p style="font-weight: 600" role="status">{{.Range}}</p><button class="icon" id="cal-next" name="shift" value="{{.Later}}" aria-label="Four weeks later">{{template "svg-right"}}</button></div>
+<div class="cal">
+<p>Mo</p><p>Tu</p><p>We</p><p>Th</p><p>Fr</p><p>Sa</p><p>Su</p>
+{{range .Days}}<div>{{if .Favs}}<button class="day" id="day-{{.Date}}" name="day" value="{{.Value}}" data-today="{{.Today}}" data-soon="{{.Soon}}" aria-pressed="{{.On}}" aria-label="{{.Label}}"><span>{{.Num}}</span><span class="dots">{{range .Favs}}<span class="dot" data-fav="{{.}}"></span>{{end}}</span></button>{{else}}<div class="day" data-today="{{.Today}}">{{.Num}}</div>{{end}}</div>{{end}}
+</div>
+<div style="display: flex; gap: 20px"><p class="muted" style="display: flex; align-items: center; gap: 8px"><span class="dot" data-fav="true" aria-hidden="true"></span>Favourite</p><p class="muted" style="display: flex; align-items: center; gap: 8px"><span class="dot" aria-hidden="true"></span>Other</p></div>
+</div>
+</form>
+<div style="flex: 2 1 380px; min-width: 0">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 38px"><h2 class="h2">{{.List}}</h2>{{if .Day}}<button class="btn quiet" type="submit" name="day" value="" form="cal">Show all</button>{{end}}</div>
+<ul class="rows" aria-live="polite">{{range .Next}}<li style="display: flex; gap: 18px; padding: 14px 0"><div style="flex: 1 1 0; min-width: 0"><h3{{with .Lang}} lang="{{.}}"{{end}} style="font: 700 18px/1.35 var(--text); hyphens: auto"><span class="clamp">{{titleMark .Title .Hit}}</span></h3>{{with subline .Item}}<p style="margin-top: 2px">{{.}}</p>{{end}}<p class="muted">{{lineText .Item true}}</p></div><div style="text-align: right; flex: none; display: flex; flex-direction: column; gap: 10px">{{bigAmount .Item true}}{{bigDays .Item true}}</div></li>{{else}}<li style="padding: 14px 0"><p class="muted">Nothing with a deadline yet.</p></li>{{end}}</ul>
+</div></section>{{end}}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 24px">
+<section class="sheet"><h2 class="h2">New since yesterday</h2><ul class="rows" style="margin-top: 4px">{{range .Fresh}}<li style="display: flex; gap: 18px; padding: 16px 0"><div style="flex: 1 1 0; min-width: 0"><h3{{with .Lang}} lang="{{.}}"{{end}} style="font: 700 18px/1.35 var(--text); hyphens: auto"><span class="clamp">{{titleMark .Title .Hit}}</span></h3>{{with subline .Item}}<p style="margin-top: 4px">{{.}}</p>{{end}}<p class="muted">{{lineText .Item false}}</p></div><div style="text-align: right; flex: none; display: flex; flex-direction: column; gap: 10px">{{bigAmount .Item false}}{{bigDays .Item false}}</div></li>{{else}}<li style="padding: 16px 0"><p>Nothing new since yesterday.</p><p class="muted">{{.LastRead}}</p></li>{{end}}</ul></section>
+<section class="sheet" style="display: flex; flex-direction: column; gap: 18px"><h2 class="h2">The last 30 days</h2><ol style="display: flex; flex-direction: column; gap: 16px">
+{{range .Totals}}<li style="display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 4px 12px; align-items: center"><span class="num" style="font-size: 38px">{{.N}}</span><div style="display: flex; flex-direction: column; gap: 6px"><span>{{.Label}}</span><span aria-hidden="true" style="display: block; height: 6px; width: {{.Width}}; background: var(--fog)"></span></div></li>
+{{end}}</ol><a class="btn go" href="/results" style="align-self: flex-start">Judge results</a></section></div>
+{{template "bottom" .}}{{end}}
