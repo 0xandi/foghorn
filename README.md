@@ -43,7 +43,24 @@ foghorn-security version
 
 Other archives follow the same pattern (`foghorn-security_darwin_arm64.tar.gz`, `foghorn-security_windows_amd64.zip`, ...); `checksums.txt` holds their SHA-256 sums. On macOS, if you downloaded with a browser, run `xattr -d com.apple.quarantine foghorn-security` once.
 
-**As a service** (Linux with systemd), under your own user, with `foghorn.yaml` in `~/foghorn`:
+**On a server, with a login** (Linux with systemd): one command sets everything up as a service. Pick `amd64` or `arm64`:
+
+```sh
+curl -L https://github.com/0xandi/foghorn/releases/latest/download/foghorn-server_linux_arm64.tar.gz | tar xz
+sudo ./foghorn-hub install     # asks for a password for the page
+```
+
+The page is then on `http://127.0.0.1:8480/`. Point your HTTPS proxy at it for a domain of your own, for example with Caddy:
+
+```
+foghorn.example.com {
+	reverse_proxy 127.0.0.1:8480
+}
+```
+
+`foghorn-hub` is one login for every Foghorn product on the machine, each under a path of its own such as `/security`. To add a product, run `sudo foghorn-hub install ./foghorn-<name>`; to upgrade, run the two commands above again. The old programs and data are copied to `/var/lib/foghorn/previous` first. Each product keeps its config and database in `/var/lib/foghorn/<name>/`; tokens for `${VAR}` go into `/var/lib/foghorn/env`. `sudo foghorn-hub password` changes the password and logs everyone out. The log: `journalctl -u foghorn`.
+
+**As a service without the hub** (Linux with systemd), under your own user, with `foghorn.yaml` in `~/foghorn`:
 
 ```sh
 mkdir -p ~/foghorn ~/.config/systemd/user && cd ~/foghorn && foghorn-security init

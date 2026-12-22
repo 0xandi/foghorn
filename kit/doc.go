@@ -16,6 +16,7 @@
 //   - pack: files with searches and sources to import
 //   - web, mcpserver, cli: the interfaces, to which an app adds its own pages,
 //     tools and commands
+//   - hub: one login and one page for several apps on a machine
 //
 // example_test.go is a complete app. The packages change with Foghorn's needs:
 // minor versions may break their API until 1.0.

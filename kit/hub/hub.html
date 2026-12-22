@@ -1,0 +1,69 @@
+{{define "top"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>{{if .Title}}{{.Title}} · {{end}}Foghorn</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/foghorn.css">
+<link rel="stylesheet" href="/static/kit.css">
+<style>
+.hub{width:100%;max-width:1060px;min-height:100vh;margin:0 auto;padding:clamp(28px,7vh,80px) clamp(20px,4vw,44px) 40px;display:flex;flex-direction:column;gap:36px}
+.hub.door{max-width:480px;justify-content:center}
+.hub header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.hub .mark{font-size:clamp(76px,13vw,128px);padding:0}
+.hub.door .in{min-height:54px;font-size:20px}
+.hub.door .btn{min-height:54px;font-size:20px;width:100%}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.doors a{display:flex;flex-direction:column;gap:16px;min-height:310px;padding:30px;border-radius:var(--r);background:var(--deck);color:var(--fog);text-decoration:none;border-top:6px solid var(--horn)}
+.doors a:hover{background:var(--line)}
+.doors h2{font:800 60px/.95 var(--sign);overflow-wrap:anywhere}
+.doors .facts{margin-top:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:flex-end}
+.doors .facts b{display:block;font:800 60px/.9 var(--sign);font-variant-numeric:tabular-nums}
+.doors .facts .hot b{color:var(--horn)}
+</style>
+</head>
+<body><div class="fh">{{end}}
+
+{{define "bottom"}}</div></body>
+</html>
+{{end}}
+
+{{define "login"}}{{template "top" .}}<main class="hub door">
+<h1 class="mark">Foghorn</h1>
+<form method="post" action="/login" style="display: flex; flex-direction: column; gap: 18px">
+  <input name="username" value="foghorn" autocomplete="username" hidden>
+  <div><label class="lab" for="password">Password</label>
+  <input class="in" id="password" name="password" type="password" autocomplete="current-password" required autofocus{{if .Err}} aria-describedby="wrong" aria-invalid="true"{{end}}></div>
+  {{with .Err}}<p class="alarm" role="alert" id="wrong">{{.}}</p>{{end}}
+  <button class="btn go">Log in</button>
+</form>
+</main>{{template "bottom"}}{{end}}
+
+{{define "unset"}}{{template "top" .}}<main class="hub door">
+<h1 class="mark">Foghorn</h1>
+<h2 class="h2">No password yet</h2>
+<p>Set one on the server, then load this page again:</p>
+<p><code>sudo foghorn-hub password</code></p>
+</main>{{template "bottom"}}{{end}}
+
+{{define "pick"}}{{template "top" .}}<main class="hub">
+<header><h1 class="mark">Foghorn</h1><form method="post" action="/logout"><button class="btn quiet">Log out</button></form></header>
+<div class="doors">
+{{range .Cards}}<a href="{{.Path}}"><h2>{{.Name}}</h2>
+{{if .Down}}<p class="alarm">Not answering yet. It may still be starting.</p>
+{{else}}<p>{{.About}}</p>
+<div class="facts"><p{{if .Alerts}} class="hot"{{end}}><b>{{.Alerts}}</b>{{if eq .Alerts 1}}alert{{else}}alerts{{end}} since yesterday</p><p><b>{{.New}}</b>new in total</p></div>
+{{if .Failing}}<p class="alarm">{{.Failing}} {{if eq .Failing 1}}source{{else}}sources{{end}} cannot be read</p>{{else}}<p class="muted">All sources work</p>{{end}}
+{{end}}</a>
+{{end}}</div>
+<footer class="muted">foghorn-hub{{with .Version}} {{.}}{{end}} · <a href="https://github.com/0xandi/foghorn" rel="noreferrer">Source code</a></footer>
+</main>{{template "bottom"}}{{end}}
+
+{{define "down"}}{{template "top" .}}<main class="hub door">
+<h1 class="mark">Foghorn</h1>
+<h2 class="h2">{{.Title}} is not answering</h2>
+<p>It may still be starting. If this stays, look at the log: <code>journalctl -u foghorn</code></p>
+<p><a class="btn" href="/">All products</a></p>
+</main>{{template "bottom"}}{{end}}

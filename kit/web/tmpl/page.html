@@ -22,7 +22,7 @@
 <a href="/searches" hx-boost="false"{{if eq (printf "%.6s" .Page) "search"}} aria-current="page"{{end}}>Searches</a>
 <a href="/sources" hx-boost="false"{{if eq .Page "sources"}} aria-current="page"{{end}}>Sources</a>
 {{range nav}}<a href="{{.URL}}" hx-boost="false"{{if current .Pages $.Page}} aria-current="page"{{end}}>{{.Text}}</a>
-{{end}}</nav>{{if .Auth}}<form method="post" action="/logout" style="margin-top:auto"><button class="btn quiet">Log out</button></form>{{end}}</header>
+{{end}}{{if hub.Many}}<a href="{{hubURL "/"}}" hx-boost="false">All products</a>{{end}}</nav>{{if .Auth}}<form method="post" action="/logout" style="margin-top:auto"><button class="btn quiet">Log out</button></form>{{end}}{{if hub.Socket}}<form method="post" action="{{hubURL "/logout"}}" hx-boost="false" style="margin-top:auto"><button class="btn quiet">Log out</button></form>{{end}}</header>
 {{end}}<main class="main">
 {{end}}
 

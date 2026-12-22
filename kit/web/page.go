@@ -35,6 +35,9 @@ func (s *Server) parse() (*template.Template, error) {
 	return t.Parse(s.Templates)
 }
 
+// CSP is the Content-Security-Policy of every page.
+const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
+
 // When formats t in local time, "" for the zero time.
 func When(t time.Time) string {
 	if t.IsZero() {
@@ -64,7 +67,7 @@ type Page interface{ view() *View }
 // string only after the page's own redirects (same-origin).
 func (s *Server) Render(w http.ResponseWriter, r *http.Request, code int, p Page) {
 	v := p.view()
-	v.Auth = s.Token != ""
+	v.Auth = s.Token != "" && s.Hub.Socket == ""
 	if v.Msg == "" && v.Err == "" && r.Header.Get("Sec-Fetch-Site") == "same-origin" {
 		v.Msg, v.Err = r.URL.Query().Get("msg"), r.URL.Query().Get("err")
 	}
@@ -78,13 +81,14 @@ func (s *Server) Render(w http.ResponseWriter, r *http.Request, code int, p Page
 		http.Error(w, "could not render the page", http.StatusInternalServerError)
 		return
 	}
+	page := s.Hub.addresses(buf.Bytes())
 	h := w.Header()
 	h.Set("Content-Type", "text/html; charset=utf-8")
-	h.Set("Content-Security-Policy", "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
+	h.Set("Content-Security-Policy", CSP)
 	h.Set("Referrer-Policy", "no-referrer")
 	h.Set("Cache-Control", "no-store")
 	w.WriteHeader(code)
-	buf.WriteTo(w)
+	w.Write(page)
 }
 
 // sourceName names a source for people; see Server.SourceName.

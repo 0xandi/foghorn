@@ -16,10 +16,12 @@ import (
 	"github.com/0xandi/foghorn/kit/mcpserver"
 	"github.com/0xandi/foghorn/kit/notify"
 	"github.com/0xandi/foghorn/kit/store"
+	"github.com/0xandi/foghorn/kit/web"
 )
 
 func (a *App) serveCmd() *cobra.Command {
-	return &cobra.Command{
+	var hub web.Hub
+	cmd := &cobra.Command{
 		Use:   "serve",
 		Short: "Poll on a schedule, send alerts and the daily digest, serve the web page",
 		Long: `Serve polls the watched ` + a.SubjectsWord() + ` every "interval" (default 30m), sends
@@ -32,11 +34,19 @@ digest is tried again after every poll. After every poll it requests
 Watch-list edits apply at the next poll. Changes to notify, interval,
 digest_at, ping_url or web need a restart. Stop with Ctrl-C or SIGTERM.`,
 		Args: cobra.NoArgs,
-		RunE: func(cmd *cobra.Command, _ []string) error { return a.serve(cmd.Context()) },
+		RunE: func(cmd *cobra.Command, _ []string) error { return a.serve(cmd.Context(), hub) },
 	}
+	// How foghorn-hub starts a product (kit/hub).
+	cmd.Flags().StringVar(&hub.Socket, "hub-socket", "", "serve the page on this Unix socket, without a login, for foghorn-hub")
+	cmd.Flags().StringVar(&hub.Path, "hub-path", "", "where foghorn-hub shows the page")
+	cmd.Flags().BoolVar(&hub.Many, "hub-many", false, "foghorn-hub has other products too")
+	for _, name := range []string{"hub-socket", "hub-path", "hub-many"} {
+		cmd.Flags().MarkHidden(name)
+	}
+	return cmd
 }
 
-func (a *App) serve(ctx context.Context) error {
+func (a *App) serve(ctx context.Context, hub web.Hub) error {
 	c, st, err := a.OpenStore()
 	if err != nil {
 		return err
@@ -52,11 +62,12 @@ func (a *App) serve(ctx context.Context) error {
 	ctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	webDone := make(chan error, 1)
-	if c.Web.Listen == "off" || a.Web == nil {
+	if a.Web == nil || c.Web.Listen == "off" && hub.Socket == "" {
 		webDone <- nil
 	} else {
 		srv := a.Web(c.Path, st)
 		srv.Listen, srv.Token, srv.Log = c.Web.Listen, c.Web.Token, log
+		srv.Hub, srv.About = hub, a.Short
 		if srv.Flavour == nil {
 			srv.Flavour = a.flavour()
 		}

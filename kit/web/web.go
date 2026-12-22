@@ -62,6 +62,9 @@ type Server struct {
 	Templates string
 	Funcs     template.FuncMap
 
+	Hub   Hub    // set by cli serve when foghorn-hub starts the app
+	About string // what the app does, in one sentence; set by cli serve
+
 	Brand   string        // rail and <title>; "" = App.Name
 	Mark    string        // span under the brand; "" = none
 	Flavour *core.Flavour // the words and facts of the items; nil = one without any
@@ -135,13 +138,20 @@ func (s *Server) Handler() http.Handler {
 	if s.Routes != nil {
 		s.Routes(mux)
 	}
-	return s.guard(http.NewCrossOriginProtection().Handler(mux))
+	if s.Hub.Socket != "" {
+		mux.HandleFunc("GET /hub.json", s.hubStatus)
+	}
+	return s.Hub.redirects(s.guard(http.NewCrossOriginProtection().Handler(mux)))
 }
 
 // Bind checks the settings and opens the listening socket, so serve can
 // stop before its first poll. It refuses a non-loopback address when Token
-// is empty, and a Token that config.CheckToken rejects as too short.
+// is empty, and a Token that config.CheckToken rejects as too short. Behind
+// a hub it opens Hub.Socket instead.
 func (s *Server) Bind() (net.Listener, error) {
+	if s.Hub.Socket != "" {
+		return s.Hub.listen()
+	}
 	host, _, err := net.SplitHostPort(s.Listen)
 	if err != nil {
 		return nil, fmt.Errorf("web listen %q: want host:port", s.Listen)
@@ -163,7 +173,9 @@ func (s *Server) Serve(ctx context.Context, ln net.Listener) error {
 		ReadTimeout:       30 * time.Second,
 		IdleTimeout:       2 * time.Minute,
 	}
-	s.Logger().Info("web page listening", "url", "http://"+ln.Addr().String()+"/")
+	if s.Hub.Socket == "" {
+		s.Logger().Info("web page listening", "url", "http://"+ln.Addr().String()+"/")
+	}
 	served := make(chan error, 1)
 	go func() { served <- srv.Serve(ln) }()
 	select {
@@ -182,13 +194,14 @@ func (s *Server) Serve(ctx context.Context, ln net.Listener) error {
 func (s *Server) guard(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
+		case s.Hub.Socket != "": // the hub checked the login, and only it can open the socket
 		case s.Token == "":
 			if !s.hostAllowed(r.Host) {
 				http.Error(w, "unexpected Host header: open the page at http://"+s.Listen+"/, or set web.token to use another address", http.StatusForbidden)
 				return
 			}
 		case r.URL.Path == "/login" || s.loggedIn(r):
-		case (r.Method == http.MethodGet || r.Method == http.MethodHead) && isStatic(r.URL):
+		case (r.Method == http.MethodGet || r.Method == http.MethodHead) && IsStatic(r.URL):
 			// Stylesheets, fonts and scripts hold no data; the login page needs them.
 		case r.Method == http.MethodGet || r.Method == http.MethodHead:
 			http.Redirect(w, r, "/login", http.StatusSeeOther)
@@ -201,10 +214,10 @@ func (s *Server) guard(next http.Handler) http.Handler {
 	})
 }
 
-// isStatic reports whether u is a path under /static/ as ServeMux routes
+// IsStatic reports whether u is a path under /static/ as ServeMux routes
 // it: clean and without escapes, so an escaped "/" ("x%2F..%2Fstatic%2Fy")
 // in another route's wildcard never passes for a static file.
-func isStatic(u *url.URL) bool {
+func IsStatic(u *url.URL) bool {
 	return u.RawPath == "" && path.Clean(u.Path) == u.Path && strings.HasPrefix(u.Path, "/static/")
 }
 

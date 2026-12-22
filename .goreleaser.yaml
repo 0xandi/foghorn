@@ -26,6 +26,11 @@ builds:
     id: foghorn
     main: .
     binary: foghorn
+  # One login and one page for all products on a server.
+  - <<: *build
+    id: foghorn-hub
+    main: ./cmd/foghorn-hub
+    binary: foghorn-hub
 
 archives:
   - &archive
@@ -46,6 +51,11 @@ archives:
     id: foghorn
     ids: [foghorn]
     name_template: "foghorn_{{ .Os }}_{{ .Arch }}"
+  # What "foghorn-hub install" needs, in one download.
+  - <<: *archive
+    id: foghorn-server
+    ids: [foghorn-hub, foghorn-security]
+    name_template: "foghorn-server_{{ .Os }}_{{ .Arch }}"
 
 checksum:
   name_template: checksums.txt

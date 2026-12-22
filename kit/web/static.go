@@ -79,6 +79,10 @@ var assets = sync.OnceValue(func() http.Handler {
 	})
 })
 
+// Assets serves the stylesheets, fonts and scripts at GET
+// /static/{path...}, for a page outside a Server.
+func Assets() http.Handler { return assets() }
+
 // unchanged reports whether an If-None-Match header names etag.
 func unchanged(header, etag string) bool {
 	for tag := range strings.SplitSeq(header, ",") {

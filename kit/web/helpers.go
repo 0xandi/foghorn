@@ -108,6 +108,8 @@ func (s *Server) baseFuncs() template.FuncMap {
 		"title":   upperFirst,
 		"current": func(pages []string, page string) bool { return slices.Contains(pages, page) },
 
+		"hub":        func() Hub { return s.Hub },
+		"hubURL":     func(path string) template.URL { return template.URL(hubHome + path) },
 		"brand":      s.brand,
 		"configFile": s.configFile,
 		"mark":       func() string { return s.Mark },
