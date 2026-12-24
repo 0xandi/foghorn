@@ -21,6 +21,9 @@ var App = core.App{Name: "Foghorn", Command: "foghorn", Base: "foghorn", URL: "h
 const (
 	DefaultOSVBase = "https://osv-vulnerabilities.storage.googleapis.com"
 	DefaultKEVURL  = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+	// kevMirror is CISA's own copy on GitHub: www.cisa.gov refuses some
+	// hosting networks.
+	kevMirror = "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
 )
 
 // Response body caps.

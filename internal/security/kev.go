@@ -31,8 +31,16 @@ type kevCatalog struct {
 // "https://nvd.nist.gov/vuln/detail/<cveID>", Published = dateAdded,
 // Keys = [cveID], KEV = true, Vendor = vendorProject, Product = product.
 // A catalogue without vulnerabilities is an error, not an empty result.
+// When www.cisa.gov does not give it, CISA's copy on GitHub is read.
 func (c *Client) FetchKEV(ctx context.Context, etag, lastModified string) (sources.Result, error) {
 	body, res, err := c.Get(ctx, c.KEVURL, etag, lastModified, maxKEVBytes)
+	if err != nil && c.KEVURL == DefaultKEVURL && ctx.Err() == nil {
+		var err2 error
+		if body, res, err2 = c.Get(ctx, kevMirror, etag, lastModified, maxKEVBytes); err2 != nil {
+			return res, fmt.Errorf("%w; the copy on GitHub: %w", err, err2)
+		}
+		err = nil
+	}
 	if err != nil || res.NotModified {
 		return res, err
 	}

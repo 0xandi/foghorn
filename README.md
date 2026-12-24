@@ -346,7 +346,7 @@ Other MCP clients:
 
 - **Your watch list never leaves your machine.** No request Foghorn makes contains it.
 - **OSV through the public bucket, not the API.** Foghorn reads `osv-vulnerabilities.storage.googleapis.com` instead of querying `api.osv.dev` per package. For each ecosystem you use it reads the top of the change list and fetches every changed record, so the traffic shows which ecosystems you use (npm, PyPI, ...) but not which packages.
-- **KEV and the registry come whole.** The KEV catalogue is downloaded in full; the registry is built into the binary, with no update server.
+- **KEV and the registry come whole.** The KEV catalogue is downloaded in full, from CISA's copy on GitHub when cisa.gov refuses your network; the registry is built into the binary, with no update server.
 - **Vendor feeds are fetched directly**, like any feed reader, so each vendor can see that your server reads its feed. Foghorn never opens the links inside posts. Requests identify as `foghorn/<version> (+https://github.com/0xandi/foghorn)` and honour `Retry-After`.
 - **No link-local addresses.** Foghorn never fetches from 169.254.0.0/16, fe80::/10, fd00:ec2::254 or 100.100.100.200, where cloud servers offer their metadata and credentials, whatever a feed URL or redirect points to. Loopback and private addresses work, for feeds on your own network. With a proxy set, a request through the proxy is the proxy's decision. Notification URLs are yours and are not limited.
 - **No telemetry, no accounts, no API keys**, and no central Foghorn service.
